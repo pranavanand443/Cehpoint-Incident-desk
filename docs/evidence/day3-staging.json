@@ -1,0 +1,7 @@
+{
+  "source": "workspace with cloud offloading",
+  "baseline_fallback_for_unchanged_cloud_files": [
+    "config/taxonomy.yaml"
+  ],
+  "overlay_files": 125
+}

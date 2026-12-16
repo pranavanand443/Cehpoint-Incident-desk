@@ -1,0 +1,30 @@
+{
+  "source_archive_sha256": "05f40e99f90793616e7d68c6ef45ce027e2e4080c1060a48ea6278da4b1e439c",
+  "restored_exact_files": [
+    "config/taxonomy.yaml",
+    "config/network.yaml",
+    "scripts/set_analyst_password.py",
+    "scripts/validate.py",
+    "tests/test_security.py",
+    "tests/conftest.py",
+    "tests/test_evaluation.py",
+    "models/encoder/tokenizer_config.json",
+    "models/encoder/special_tokens_map.json",
+    "models/encoder/config.json",
+    "models/encoder/config_sentence_transformers.json",
+    "models/encoder/sentence_bert_config.json",
+    "models/encoder/modules.json",
+    "models/encoder/1_Pooling/config.json",
+    "Dockerfile",
+    ".dockerignore",
+    "compose.yaml",
+    "docs/evidence/checkpoint-1c-restart.json",
+    "docs/evidence/checkpoint-1c-tests.txt",
+    "docs/evidence/checkpoint-1b-tests.txt",
+    "docs/evidence/day2-inference-tests.txt",
+    "docs/evidence/checkpoint-1b-review-checks.json",
+    "docs/evidence/checkpoint-1a-tests.txt",
+    "docs/evidence/workflow-v2-note.md",
+    "data/review/similarity-audit.json"
+  ]
+}

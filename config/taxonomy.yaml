@@ -1,0 +1,9 @@
+version: taxonomy-v1
+categories:
+  - phishing
+  - account_compromise
+  - malware
+  - data_exposure
+  - availability
+  - other
+severities: {1: Low, 2: Moderate, 3: High, 4: Critical}

@@ -1,0 +1,17 @@
+{
+  "case_id": "7ae4f340f2ed4be8ad2a53cea1d96073",
+  "answered_questions": 8,
+  "inference_ready": true,
+  "submitted": true,
+  "hard_escalation": true,
+  "analyst_review_and_close": true,
+  "archive_sha256": "7272bcbcc36baa4518c78d102567b0c249a74845952f5d2705a501e76b727472",
+  "build_seconds": 181.7,
+  "install_and_flow_seconds": 200.01,
+  "including_restart_seconds": 207.85,
+  "restart_preserved_case_and_session": true,
+  "case_page_sha256": "11343d7790ac1442cd6335f9954b4d15fc7aec42639cdef9b5cc526e2919a22c",
+  "compose_project": "cehpoint-rehearsal-1ef3c0",
+  "environment": "Fresh extracted archive, no-cache image build and new named volume; existing Docker Desktop Linux ARM64 VM and base-image cache on developer host. Not a pristine machine.",
+  "password_setup": "Temporary random QA password supplied via stdin only; no plaintext saved"
+}

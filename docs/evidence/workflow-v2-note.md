@@ -1,0 +1,3 @@
+# Workflow-only revision
+
+11 December 2026: added the guarded `CONFIRMATION → ADAPTIVE_QUESTIONS` revise transition so reporters can correct saved answers before submission. The dataset manifest configuration fingerprint was refreshed after schema validation. Dataset bytes, labels, split membership, classifier coefficients/calibration and Bayesian probabilities were not changed or tuned. The original evaluation's manifest is preserved in `evaluation-original-data-manifest.json`; the evaluator is rerun against the revised manifest for reproducibility. Existing cases keep their original workflow snapshot; older confirmation-state cases without a revise edge remain immutable.

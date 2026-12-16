@@ -1,0 +1,4604 @@
+{
+  "created_at": "2026-12-14T06:50:53.238925+00:00",
+  "provisional": true,
+  "frozen_sha256": {
+    "data/incidents.jsonl": "8559045114258fce3a29cd159405cefd91a43e6c69d84478146cd106e43368cb",
+    "data/manifest.json": "9f9d4dc9e340970505bd1323bdc520b4101d8180d0affc548660a1c119ef0d0a",
+    "models/classifier.json": "fe0c148fb7a52238c1c7cfb4a077a5ae03d9a7b81899b3e59d3629cf8cd48c63",
+    "models/network.json": "19ca4fad49be0b337697b8bf4798ad13970b3d578086861a0cef1b16aa3ef1a6",
+    "models/encoder_manifest.json": "59833f90cc50ee6c97623ad87f5eb5894a5c377d56c1f7463cc56198e9f1498c",
+    "scripts/evaluate.py": "283ee172ad225cb53a48ceb48417fae62b36fdfcf004f3324bfccdf4e49a0d5f"
+  },
+  "method": {
+    "category": "argmax, lexical ties",
+    "severity": "lower posterior median, scale 1\u20134",
+    "structured_evidence": "Identical full available labeled evidence for network and hybrid; unknown omitted",
+    "fusion_alpha": 0.5,
+    "hard_rules": "Excluded from all model metrics; separately tested as operational overrides",
+    "tuning": "No parameters fit or changed by this evaluator"
+  },
+  "test_count": 60,
+  "test_families": 12,
+  "metrics": {
+    "classifier": {
+      "count": 60,
+      "category_accuracy": 0.7166666666666667,
+      "severity_mae": 0.5833333333333334,
+      "severity_underestimates": 20,
+      "per_category": {
+        "account_compromise": {
+          "count": 10,
+          "correct": 5
+        },
+        "availability": {
+          "count": 10,
+          "correct": 4
+        },
+        "data_exposure": {
+          "count": 10,
+          "correct": 10
+        },
+        "malware": {
+          "count": 10,
+          "correct": 9
+        },
+        "other": {
+          "count": 10,
+          "correct": 10
+        },
+        "phishing": {
+          "count": 10,
+          "correct": 5
+        }
+      },
+      "confusion": {
+        "account_compromise": {
+          "account_compromise": 5,
+          "availability": 0,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 5,
+          "phishing": 0
+        },
+        "availability": {
+          "account_compromise": 0,
+          "availability": 4,
+          "data_exposure": 0,
+          "malware": 2,
+          "other": 4,
+          "phishing": 0
+        },
+        "data_exposure": {
+          "account_compromise": 0,
+          "availability": 0,
+          "data_exposure": 10,
+          "malware": 0,
+          "other": 0,
+          "phishing": 0
+        },
+        "malware": {
+          "account_compromise": 0,
+          "availability": 1,
+          "data_exposure": 0,
+          "malware": 9,
+          "other": 0,
+          "phishing": 0
+        },
+        "other": {
+          "account_compromise": 0,
+          "availability": 0,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 10,
+          "phishing": 0
+        },
+        "phishing": {
+          "account_compromise": 1,
+          "availability": 4,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 0,
+          "phishing": 5
+        }
+      }
+    },
+    "network": {
+      "count": 60,
+      "category_accuracy": 0.75,
+      "severity_mae": 0.5,
+      "severity_underestimates": 0,
+      "per_category": {
+        "account_compromise": {
+          "count": 10,
+          "correct": 10
+        },
+        "availability": {
+          "count": 10,
+          "correct": 5
+        },
+        "data_exposure": {
+          "count": 10,
+          "correct": 10
+        },
+        "malware": {
+          "count": 10,
+          "correct": 10
+        },
+        "other": {
+          "count": 10,
+          "correct": 10
+        },
+        "phishing": {
+          "count": 10,
+          "correct": 0
+        }
+      },
+      "confusion": {
+        "account_compromise": {
+          "account_compromise": 10,
+          "availability": 0,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 0,
+          "phishing": 0
+        },
+        "availability": {
+          "account_compromise": 0,
+          "availability": 5,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 5,
+          "phishing": 0
+        },
+        "data_exposure": {
+          "account_compromise": 0,
+          "availability": 0,
+          "data_exposure": 10,
+          "malware": 0,
+          "other": 0,
+          "phishing": 0
+        },
+        "malware": {
+          "account_compromise": 0,
+          "availability": 0,
+          "data_exposure": 0,
+          "malware": 10,
+          "other": 0,
+          "phishing": 0
+        },
+        "other": {
+          "account_compromise": 0,
+          "availability": 0,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 10,
+          "phishing": 0
+        },
+        "phishing": {
+          "account_compromise": 0,
+          "availability": 10,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 0,
+          "phishing": 0
+        }
+      }
+    },
+    "hybrid": {
+      "count": 60,
+      "category_accuracy": 0.7666666666666667,
+      "severity_mae": 0.5,
+      "severity_underestimates": 5,
+      "per_category": {
+        "account_compromise": {
+          "count": 10,
+          "correct": 10
+        },
+        "availability": {
+          "count": 10,
+          "correct": 5
+        },
+        "data_exposure": {
+          "count": 10,
+          "correct": 10
+        },
+        "malware": {
+          "count": 10,
+          "correct": 10
+        },
+        "other": {
+          "count": 10,
+          "correct": 10
+        },
+        "phishing": {
+          "count": 10,
+          "correct": 1
+        }
+      },
+      "confusion": {
+        "account_compromise": {
+          "account_compromise": 10,
+          "availability": 0,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 0,
+          "phishing": 0
+        },
+        "availability": {
+          "account_compromise": 0,
+          "availability": 5,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 5,
+          "phishing": 0
+        },
+        "data_exposure": {
+          "account_compromise": 0,
+          "availability": 0,
+          "data_exposure": 10,
+          "malware": 0,
+          "other": 0,
+          "phishing": 0
+        },
+        "malware": {
+          "account_compromise": 0,
+          "availability": 0,
+          "data_exposure": 0,
+          "malware": 10,
+          "other": 0,
+          "phishing": 0
+        },
+        "other": {
+          "account_compromise": 0,
+          "availability": 0,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 10,
+          "phishing": 0
+        },
+        "phishing": {
+          "account_compromise": 0,
+          "availability": 9,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 0,
+          "phishing": 1
+        }
+      }
+    }
+  },
+  "predictions": {
+    "classifier": [
+      {
+        "id": "SYN-PH07-1",
+        "family": "PH07",
+        "category": "phishing",
+        "severity": 2,
+        "predicted_category": "phishing",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.1413629226859147,
+            "availability": 0.030272750127288844,
+            "data_exposure": 0.08132776673030413,
+            "malware": 0.09481854901163508,
+            "other": 0.010769485706525807,
+            "phishing": 0.6414485257383313
+          },
+          "severity": {
+            "1": 0.22950819239971634,
+            "2": 0.25830974060053474,
+            "3": 0.2609299509386517,
+            "4": 0.2512521160610973
+          }
+        }
+      },
+      {
+        "id": "SYN-PH07-2",
+        "family": "PH07",
+        "category": "phishing",
+        "severity": 2,
+        "predicted_category": "phishing",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.06736556620358404,
+            "availability": 0.011343991791660752,
+            "data_exposure": 0.028455253868125627,
+            "malware": 0.0400403626995124,
+            "other": 0.004425111998107214,
+            "phishing": 0.8483697134390099
+          },
+          "severity": {
+            "1": 0.22968033564380955,
+            "2": 0.2577271368256453,
+            "3": 0.26030746966330454,
+            "4": 0.2522850578672406
+          }
+        }
+      },
+      {
+        "id": "SYN-PH07-3",
+        "family": "PH07",
+        "category": "phishing",
+        "severity": 2,
+        "predicted_category": "phishing",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.28595250739961514,
+            "availability": 0.04125800363756931,
+            "data_exposure": 0.0804821723780269,
+            "malware": 0.12167759562098814,
+            "other": 0.01552400689824272,
+            "phishing": 0.4551057140655577
+          },
+          "severity": {
+            "1": 0.23001215326855345,
+            "2": 0.2555703287631378,
+            "3": 0.26260731678690447,
+            "4": 0.25181020118140424
+          }
+        }
+      },
+      {
+        "id": "SYN-PH07-4",
+        "family": "PH07",
+        "category": "phishing",
+        "severity": 2,
+        "predicted_category": "phishing",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.15555461378647595,
+            "availability": 0.030396180137528688,
+            "data_exposure": 0.059566325002614134,
+            "malware": 0.09175749257876324,
+            "other": 0.011117109800361524,
+            "phishing": 0.6516082786942565
+          },
+          "severity": {
+            "1": 0.2304925953756845,
+            "2": 0.25706862427189786,
+            "3": 0.2611696665767987,
+            "4": 0.25126911377561895
+          }
+        }
+      },
+      {
+        "id": "SYN-PH07-5",
+        "family": "PH07",
+        "category": "phishing",
+        "severity": 2,
+        "predicted_category": "phishing",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.20841091040842988,
+            "availability": 0.06953107026360734,
+            "data_exposure": 0.07230724890406376,
+            "malware": 0.11654994747585322,
+            "other": 0.011220584498764294,
+            "phishing": 0.5219802384492814
+          },
+          "severity": {
+            "1": 0.2299685756469477,
+            "2": 0.25580711050405847,
+            "3": 0.26287842922369936,
+            "4": 0.2513458846252945
+          }
+        }
+      },
+      {
+        "id": "SYN-PH09-1",
+        "family": "PH09",
+        "category": "phishing",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.286828127482648,
+            "availability": 0.40913742927343266,
+            "data_exposure": 0.13358383555646838,
+            "malware": 0.02638723321486566,
+            "other": 0.06449844378795598,
+            "phishing": 0.07956493068462903
+          },
+          "severity": {
+            "1": 0.23269681644707882,
+            "2": 0.2524199549328154,
+            "3": 0.2607066211986534,
+            "4": 0.2541766074214524
+          }
+        }
+      },
+      {
+        "id": "SYN-PH09-2",
+        "family": "PH09",
+        "category": "phishing",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.2107130115850267,
+            "availability": 0.5341923752075678,
+            "data_exposure": 0.10220810372249303,
+            "malware": 0.02093518413725046,
+            "other": 0.07679907078280683,
+            "phishing": 0.05515225456485512
+          },
+          "severity": {
+            "1": 0.23526317924865067,
+            "2": 0.25211162893547445,
+            "3": 0.2580258061211214,
+            "4": 0.2545993856947533
+          }
+        }
+      },
+      {
+        "id": "SYN-PH09-3",
+        "family": "PH09",
+        "category": "phishing",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.4567461212842556,
+            "availability": 0.32245572052455357,
+            "data_exposure": 0.07150381317427615,
+            "malware": 0.02556552441234202,
+            "other": 0.08003754041688053,
+            "phishing": 0.04369128018769211
+          },
+          "severity": {
+            "1": 0.2342867641657525,
+            "2": 0.25136615111110966,
+            "3": 0.26022504220679893,
+            "4": 0.254122042516339
+          }
+        }
+      },
+      {
+        "id": "SYN-PH09-4",
+        "family": "PH09",
+        "category": "phishing",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.2982185494573432,
+            "availability": 0.38290825857034216,
+            "data_exposure": 0.12009182091681599,
+            "malware": 0.028895772838625818,
+            "other": 0.07675790270888354,
+            "phishing": 0.09312769550798929
+          },
+          "severity": {
+            "1": 0.23448488624114103,
+            "2": 0.2509789757572973,
+            "3": 0.26068867505496074,
+            "4": 0.253847462946601
+          }
+        }
+      },
+      {
+        "id": "SYN-PH09-5",
+        "family": "PH09",
+        "category": "phishing",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.2270363162165739,
+            "availability": 0.4937008230828981,
+            "data_exposure": 0.12065092403396065,
+            "malware": 0.024082678897914434,
+            "other": 0.04590429735171549,
+            "phishing": 0.08862496041693721
+          },
+          "severity": {
+            "1": 0.2335313144653236,
+            "2": 0.2518299450797323,
+            "3": 0.25994438249897467,
+            "4": 0.25469435795596945
+          }
+        }
+      },
+      {
+        "id": "SYN-AC05-1",
+        "family": "AC05",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.13177581485272663,
+            "availability": 0.007735597196386655,
+            "data_exposure": 0.006214066607653152,
+            "malware": 0.3862784734948833,
+            "other": 0.41260552342901013,
+            "phishing": 0.05539052441934016
+          },
+          "severity": {
+            "1": 0.24594179245345626,
+            "2": 0.263289113628788,
+            "3": 0.24097616648404208,
+            "4": 0.24979292743371367
+          }
+        }
+      },
+      {
+        "id": "SYN-AC05-2",
+        "family": "AC05",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.1387931629157672,
+            "availability": 0.009742571252804375,
+            "data_exposure": 0.005249731150331493,
+            "malware": 0.20871137056335992,
+            "other": 0.6147005068094298,
+            "phishing": 0.022802657308307297
+          },
+          "severity": {
+            "1": 0.2489511368603743,
+            "2": 0.2603739290875519,
+            "3": 0.23915731484430083,
+            "4": 0.25151761920777294
+          }
+        }
+      },
+      {
+        "id": "SYN-AC05-3",
+        "family": "AC05",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.11656221749676732,
+            "availability": 0.00632504064371147,
+            "data_exposure": 0.004982225301136575,
+            "malware": 0.28080311520614026,
+            "other": 0.5677233185156559,
+            "phishing": 0.023604082836588478
+          },
+          "severity": {
+            "1": 0.2475515895465518,
+            "2": 0.2613363554063897,
+            "3": 0.24107589674424398,
+            "4": 0.25003615830281445
+          }
+        }
+      },
+      {
+        "id": "SYN-AC05-4",
+        "family": "AC05",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.0936514197031695,
+            "availability": 0.0062048721846912755,
+            "data_exposure": 0.006034024980099475,
+            "malware": 0.2449731943930895,
+            "other": 0.5935498920092451,
+            "phishing": 0.055586596729705166
+          },
+          "severity": {
+            "1": 0.24705021935268093,
+            "2": 0.2628319023145955,
+            "3": 0.24126048901705835,
+            "4": 0.24885738931566523
+          }
+        }
+      },
+      {
+        "id": "SYN-AC05-5",
+        "family": "AC05",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.0985593997681639,
+            "availability": 0.0052557116506896494,
+            "data_exposure": 0.0075479787743273664,
+            "malware": 0.2602973631054291,
+            "other": 0.5996999414710912,
+            "phishing": 0.028639605230298758
+          },
+          "severity": {
+            "1": 0.24978541003668472,
+            "2": 0.260138054720803,
+            "3": 0.2388844132977661,
+            "4": 0.2511921219447462
+          }
+        }
+      },
+      {
+        "id": "SYN-AC06-1",
+        "family": "AC06",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.7517779746342794,
+            "availability": 0.04842135167753388,
+            "data_exposure": 0.05316612147793945,
+            "malware": 0.002985201444187593,
+            "other": 0.020924145243506814,
+            "phishing": 0.12272520552255271
+          },
+          "severity": {
+            "1": 0.23692563915143475,
+            "2": 0.25577644144502343,
+            "3": 0.2556844515522458,
+            "4": 0.251613467851296
+          }
+        }
+      },
+      {
+        "id": "SYN-AC06-2",
+        "family": "AC06",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.6556252352051145,
+            "availability": 0.10739617879666226,
+            "data_exposure": 0.06232756302899944,
+            "malware": 0.011784259727568334,
+            "other": 0.029603562172952257,
+            "phishing": 0.13326320106870324
+          },
+          "severity": {
+            "1": 0.2381553314685985,
+            "2": 0.25542950698067796,
+            "3": 0.253448628396932,
+            "4": 0.2529665331537915
+          }
+        }
+      },
+      {
+        "id": "SYN-AC06-3",
+        "family": "AC06",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.8363905217539839,
+            "availability": 0.047275506779711304,
+            "data_exposure": 0.024447877318783916,
+            "malware": 0.002709127517693963,
+            "other": 0.03353656499672619,
+            "phishing": 0.055640401633100835
+          },
+          "severity": {
+            "1": 0.23936093839089584,
+            "2": 0.25498088106261296,
+            "3": 0.25448749741881077,
+            "4": 0.2511706831276804
+          }
+        }
+      },
+      {
+        "id": "SYN-AC06-4",
+        "family": "AC06",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.6205572794296905,
+            "availability": 0.0761548044777165,
+            "data_exposure": 0.05156377006705013,
+            "malware": 0.014060563067338532,
+            "other": 0.030102968681868618,
+            "phishing": 0.20756061427633563
+          },
+          "severity": {
+            "1": 0.23845944209265832,
+            "2": 0.25411253344148327,
+            "3": 0.25333501353019217,
+            "4": 0.2540930109356662
+          }
+        }
+      },
+      {
+        "id": "SYN-AC06-5",
+        "family": "AC06",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.7320065646928379,
+            "availability": 0.026005524963015447,
+            "data_exposure": 0.04573106708460952,
+            "malware": 0.006664381269812002,
+            "other": 0.020458295289496137,
+            "phishing": 0.16913416670022913
+          },
+          "severity": {
+            "1": 0.23971242093080916,
+            "2": 0.25221786518610173,
+            "3": 0.2541468888242782,
+            "4": 0.25392282505881086
+          }
+        }
+      },
+      {
+        "id": "SYN-MA05-1",
+        "family": "MA05",
+        "category": "malware",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.005543309762206035,
+            "availability": 0.006157037717648511,
+            "data_exposure": 0.0008613861540513214,
+            "malware": 0.982818102418476,
+            "other": 0.0038676220653909897,
+            "phishing": 0.0007525418822271878
+          },
+          "severity": {
+            "1": 0.23994446021108914,
+            "2": 0.2576349360027871,
+            "3": 0.24765523264548797,
+            "4": 0.2547653711406358
+          }
+        }
+      },
+      {
+        "id": "SYN-MA05-2",
+        "family": "MA05",
+        "category": "malware",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.01999729195342925,
+            "availability": 0.03980948587495247,
+            "data_exposure": 0.0016978650125837403,
+            "malware": 0.9294721356202554,
+            "other": 0.0077944922444195845,
+            "phishing": 0.0012287292943595097
+          },
+          "severity": {
+            "1": 0.23970055315378716,
+            "2": 0.25740647590126087,
+            "3": 0.24583516269495034,
+            "4": 0.2570578082500016
+          }
+        }
+      },
+      {
+        "id": "SYN-MA05-3",
+        "family": "MA05",
+        "category": "malware",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.011518427693427025,
+            "availability": 0.011630780363262622,
+            "data_exposure": 0.0011991369583290582,
+            "malware": 0.9681859072234269,
+            "other": 0.006458085014768593,
+            "phishing": 0.001007662746786062
+          },
+          "severity": {
+            "1": 0.23989627408519243,
+            "2": 0.2565997658405054,
+            "3": 0.24810300854443967,
+            "4": 0.2554009515298624
+          }
+        }
+      },
+      {
+        "id": "SYN-MA05-4",
+        "family": "MA05",
+        "category": "malware",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.006709121145658311,
+            "availability": 0.009033650126550897,
+            "data_exposure": 0.0014824337580468118,
+            "malware": 0.9758166712500254,
+            "other": 0.005613567364393973,
+            "phishing": 0.0013445563553247987
+          },
+          "severity": {
+            "1": 0.23978588683242277,
+            "2": 0.2565132245138931,
+            "3": 0.24857696475436275,
+            "4": 0.2551239238993213
+          }
+        }
+      },
+      {
+        "id": "SYN-MA05-5",
+        "family": "MA05",
+        "category": "malware",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.013879926569316393,
+            "availability": 0.00925822698202783,
+            "data_exposure": 0.0015609248003325977,
+            "malware": 0.9712465627292747,
+            "other": 0.0028412683379162944,
+            "phishing": 0.0012130905811319978
+          },
+          "severity": {
+            "1": 0.23800541268915937,
+            "2": 0.25448103880759754,
+            "3": 0.25070766801712446,
+            "4": 0.2568058804861186
+          }
+        }
+      },
+      {
+        "id": "SYN-MA10-1",
+        "family": "MA10",
+        "category": "malware",
+        "severity": 4,
+        "predicted_category": "malware",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.05099024678421612,
+            "availability": 0.2188449920512455,
+            "data_exposure": 0.06416415805886029,
+            "malware": 0.635782110981034,
+            "other": 0.02054824918321599,
+            "phishing": 0.009670242941428148
+          },
+          "severity": {
+            "1": 0.23979740681259964,
+            "2": 0.2491863632336508,
+            "3": 0.2501796820190597,
+            "4": 0.2608365479346899
+          }
+        }
+      },
+      {
+        "id": "SYN-MA10-2",
+        "family": "MA10",
+        "category": "malware",
+        "severity": 4,
+        "predicted_category": "availability",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.04359693693748638,
+            "availability": 0.7560249676041573,
+            "data_exposure": 0.02597203347289786,
+            "malware": 0.15146326866238835,
+            "other": 0.017003670575181762,
+            "phishing": 0.005939122747888245
+          },
+          "severity": {
+            "1": 0.2433486551751222,
+            "2": 0.24777188089525737,
+            "3": 0.2458136484532492,
+            "4": 0.26306581547637126
+          }
+        }
+      },
+      {
+        "id": "SYN-MA10-3",
+        "family": "MA10",
+        "category": "malware",
+        "severity": 4,
+        "predicted_category": "malware",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.0709893728057005,
+            "availability": 0.23945996189625873,
+            "data_exposure": 0.016274639725854946,
+            "malware": 0.6453999705149809,
+            "other": 0.024936029035809073,
+            "phishing": 0.00294002602139588
+          },
+          "severity": {
+            "1": 0.24162552785363933,
+            "2": 0.24757270636393366,
+            "3": 0.24908885935316485,
+            "4": 0.26171290642926215
+          }
+        }
+      },
+      {
+        "id": "SYN-MA10-4",
+        "family": "MA10",
+        "category": "malware",
+        "severity": 4,
+        "predicted_category": "malware",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.055684538093607565,
+            "availability": 0.2275605807784172,
+            "data_exposure": 0.044894207454515916,
+            "malware": 0.6335942294305262,
+            "other": 0.03110679876471792,
+            "phishing": 0.0071596454782152305
+          },
+          "severity": {
+            "1": 0.24227934393880698,
+            "2": 0.2475295467303771,
+            "3": 0.24845420914699087,
+            "4": 0.261736900183825
+          }
+        }
+      },
+      {
+        "id": "SYN-MA10-5",
+        "family": "MA10",
+        "category": "malware",
+        "severity": 4,
+        "predicted_category": "malware",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.06993393027769078,
+            "availability": 0.294320400789507,
+            "data_exposure": 0.02064449789762316,
+            "malware": 0.5971607597587759,
+            "other": 0.010547603611967844,
+            "phishing": 0.007392807664435352
+          },
+          "severity": {
+            "1": 0.24012115609917772,
+            "2": 0.24872770812572192,
+            "3": 0.24974164644354427,
+            "4": 0.2614094893315561
+          }
+        }
+      },
+      {
+        "id": "SYN-DE02-1",
+        "family": "DE02",
+        "category": "data_exposure",
+        "severity": 2,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.048362211822180805,
+            "availability": 0.0466828350583402,
+            "data_exposure": 0.6911548150572079,
+            "malware": 0.1332484712913975,
+            "other": 0.029884305609638902,
+            "phishing": 0.05066736116123475
+          },
+          "severity": {
+            "1": 0.23482008956292844,
+            "2": 0.26028616460768206,
+            "3": 0.2535541425072977,
+            "4": 0.25133960332209193
+          }
+        }
+      },
+      {
+        "id": "SYN-DE02-2",
+        "family": "DE02",
+        "category": "data_exposure",
+        "severity": 2,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.038194809317522296,
+            "availability": 0.048446142058131705,
+            "data_exposure": 0.6882277266381744,
+            "malware": 0.13002790778271278,
+            "other": 0.045487844291423975,
+            "phishing": 0.04961556991203481
+          },
+          "severity": {
+            "1": 0.23733367316661086,
+            "2": 0.2584892767492053,
+            "3": 0.25216046756855115,
+            "4": 0.2520165825156326
+          }
+        }
+      },
+      {
+        "id": "SYN-DE02-3",
+        "family": "DE02",
+        "category": "data_exposure",
+        "severity": 2,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.09751513777422288,
+            "availability": 0.07487788206870087,
+            "data_exposure": 0.5152431595078965,
+            "malware": 0.1895173691957808,
+            "other": 0.061440432134190565,
+            "phishing": 0.06140601931920845
+          },
+          "severity": {
+            "1": 0.23512723877357816,
+            "2": 0.2605819341040908,
+            "3": 0.2531716363997586,
+            "4": 0.25111919072257244
+          }
+        }
+      },
+      {
+        "id": "SYN-DE02-4",
+        "family": "DE02",
+        "category": "data_exposure",
+        "severity": 2,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.04060716017160685,
+            "availability": 0.045377165364157965,
+            "data_exposure": 0.675405803912946,
+            "malware": 0.13883665243949597,
+            "other": 0.026849515261073778,
+            "phishing": 0.07292370285071954
+          },
+          "severity": {
+            "1": 0.23383842018693732,
+            "2": 0.2619592776370119,
+            "3": 0.2536722828012504,
+            "4": 0.25053001937480046
+          }
+        }
+      },
+      {
+        "id": "SYN-DE02-5",
+        "family": "DE02",
+        "category": "data_exposure",
+        "severity": 2,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.040287157222338915,
+            "availability": 0.025599397925646316,
+            "data_exposure": 0.7329686401328561,
+            "malware": 0.1250102931887574,
+            "other": 0.017074255775978882,
+            "phishing": 0.05906025575442254
+          },
+          "severity": {
+            "1": 0.23373474952426032,
+            "2": 0.26210317773463604,
+            "3": 0.2554674702538244,
+            "4": 0.2486946024872792
+          }
+        }
+      },
+      {
+        "id": "SYN-DE10-1",
+        "family": "DE10",
+        "category": "data_exposure",
+        "severity": 4,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.023577731972815773,
+            "availability": 0.10878146061865133,
+            "data_exposure": 0.7304726300423049,
+            "malware": 0.02574921364751684,
+            "other": 0.0868816258206483,
+            "phishing": 0.024537337898062984
+          },
+          "severity": {
+            "1": 0.23810465795587532,
+            "2": 0.2504047784177773,
+            "3": 0.2580005503901194,
+            "4": 0.253490013236228
+          }
+        }
+      },
+      {
+        "id": "SYN-DE10-2",
+        "family": "DE10",
+        "category": "data_exposure",
+        "severity": 4,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.0316093532663113,
+            "availability": 0.10878832072677028,
+            "data_exposure": 0.7211506738328948,
+            "malware": 0.020807189263677695,
+            "other": 0.09319721427859426,
+            "phishing": 0.024447248631751628
+          },
+          "severity": {
+            "1": 0.24072874434052152,
+            "2": 0.2479370356703938,
+            "3": 0.2575629478064068,
+            "4": 0.25377127218267775
+          }
+        }
+      },
+      {
+        "id": "SYN-DE10-3",
+        "family": "DE10",
+        "category": "data_exposure",
+        "severity": 4,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.05219741478172279,
+            "availability": 0.08461695969366376,
+            "data_exposure": 0.6458223260380188,
+            "malware": 0.055135991492080975,
+            "other": 0.1438147814851408,
+            "phishing": 0.01841252650937292
+          },
+          "severity": {
+            "1": 0.23892195669642152,
+            "2": 0.25044162759729205,
+            "3": 0.2556113839594964,
+            "4": 0.2550250317467901
+          }
+        }
+      },
+      {
+        "id": "SYN-DE10-4",
+        "family": "DE10",
+        "category": "data_exposure",
+        "severity": 4,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.03063617230973106,
+            "availability": 0.0764534543316661,
+            "data_exposure": 0.6897635874290792,
+            "malware": 0.0386506393607397,
+            "other": 0.12650367664520354,
+            "phishing": 0.037992469923580546
+          },
+          "severity": {
+            "1": 0.23969948077420097,
+            "2": 0.25021237715260763,
+            "3": 0.25712326425521537,
+            "4": 0.25296487781797594
+          }
+        }
+      },
+      {
+        "id": "SYN-DE10-5",
+        "family": "DE10",
+        "category": "data_exposure",
+        "severity": 4,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.03510957313551615,
+            "availability": 0.12219332636567089,
+            "data_exposure": 0.701829069750003,
+            "malware": 0.03242592532277319,
+            "other": 0.08113264404967567,
+            "phishing": 0.027309461376361043
+          },
+          "severity": {
+            "1": 0.23940419945519165,
+            "2": 0.2500741398404474,
+            "3": 0.2561342934267469,
+            "4": 0.2543873672776141
+          }
+        }
+      },
+      {
+        "id": "SYN-AV04-1",
+        "family": "AV04",
+        "category": "availability",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.015448135611286764,
+            "availability": 0.3682430018790469,
+            "data_exposure": 0.013904566119824874,
+            "malware": 0.03643319852973861,
+            "other": 0.5483805753604909,
+            "phishing": 0.017590522499611985
+          },
+          "severity": {
+            "1": 0.25597938725678304,
+            "2": 0.2528567753977778,
+            "3": 0.24412756884000292,
+            "4": 0.2470362685054363
+          }
+        }
+      },
+      {
+        "id": "SYN-AV04-2",
+        "family": "AV04",
+        "category": "availability",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.021944855779253272,
+            "availability": 0.3899447661486046,
+            "data_exposure": 0.006439018698381426,
+            "malware": 0.019544684967405343,
+            "other": 0.5470841191334628,
+            "phishing": 0.015042555272892402
+          },
+          "severity": {
+            "1": 0.2564209146695086,
+            "2": 0.25475993126190094,
+            "3": 0.2421956328222051,
+            "4": 0.24662352124638534
+          }
+        }
+      },
+      {
+        "id": "SYN-AV04-3",
+        "family": "AV04",
+        "category": "availability",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.01517138923383476,
+            "availability": 0.3347504304023082,
+            "data_exposure": 0.005156365002131779,
+            "malware": 0.024971719318835767,
+            "other": 0.6132927565047687,
+            "phishing": 0.006657339538120878
+          },
+          "severity": {
+            "1": 0.25777295333874306,
+            "2": 0.25096666303648746,
+            "3": 0.24396592793778113,
+            "4": 0.2472944556869883
+          }
+        }
+      },
+      {
+        "id": "SYN-AV04-4",
+        "family": "AV04",
+        "category": "availability",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.011086919356280712,
+            "availability": 0.2952970531217799,
+            "data_exposure": 0.00793727785016505,
+            "malware": 0.038341767133911124,
+            "other": 0.6318653280598154,
+            "phishing": 0.015471654478047783
+          },
+          "severity": {
+            "1": 0.25727438177042655,
+            "2": 0.2523222150301525,
+            "3": 0.24378248287293977,
+            "4": 0.24662092032648128
+          }
+        }
+      },
+      {
+        "id": "SYN-AV04-5",
+        "family": "AV04",
+        "category": "availability",
+        "severity": 2,
+        "predicted_category": "availability",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.015652074061029413,
+            "availability": 0.48614372078069235,
+            "data_exposure": 0.022457324830211324,
+            "malware": 0.02705127360544244,
+            "other": 0.43476433162142214,
+            "phishing": 0.01393127510120216
+          },
+          "severity": {
+            "1": 0.2566124594518871,
+            "2": 0.2542731715751026,
+            "3": 0.2413671081550755,
+            "4": 0.24774726081793483
+          }
+        }
+      },
+      {
+        "id": "SYN-AV06-1",
+        "family": "AV06",
+        "category": "availability",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.0468145971719616,
+            "availability": 0.37057306236674314,
+            "data_exposure": 0.08013203639793097,
+            "malware": 0.3260929220870613,
+            "other": 0.17095929058664477,
+            "phishing": 0.005428091389658272
+          },
+          "severity": {
+            "1": 0.24527605426059446,
+            "2": 0.25632676018638606,
+            "3": 0.23817495560017418,
+            "4": 0.2602222299528453
+          }
+        }
+      },
+      {
+        "id": "SYN-AV06-2",
+        "family": "AV06",
+        "category": "availability",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.03978709354825688,
+            "availability": 0.3620204780837819,
+            "data_exposure": 0.07594504485187718,
+            "malware": 0.3704368265241095,
+            "other": 0.14708467812860676,
+            "phishing": 0.004725878863367784
+          },
+          "severity": {
+            "1": 0.24517776248285814,
+            "2": 0.25554600703981595,
+            "3": 0.23841308589168073,
+            "4": 0.26086314458564525
+          }
+        }
+      },
+      {
+        "id": "SYN-AV06-3",
+        "family": "AV06",
+        "category": "availability",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.053181368613789165,
+            "availability": 0.42642871186981496,
+            "data_exposure": 0.05792315115482445,
+            "malware": 0.2609458567718802,
+            "other": 0.19645523304770107,
+            "phishing": 0.00506567854199012
+          },
+          "severity": {
+            "1": 0.24581063797541625,
+            "2": 0.2553212932970981,
+            "3": 0.23875351591452865,
+            "4": 0.26011455281295703
+          }
+        }
+      },
+      {
+        "id": "SYN-AV06-4",
+        "family": "AV06",
+        "category": "availability",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.036680384946998934,
+            "availability": 0.3375192537760141,
+            "data_exposure": 0.06849014490557796,
+            "malware": 0.37012202935868455,
+            "other": 0.18209291142940656,
+            "phishing": 0.005095275583318061
+          },
+          "severity": {
+            "1": 0.24566775226236107,
+            "2": 0.25552762692415854,
+            "3": 0.2379775000774028,
+            "4": 0.26082712073607756
+          }
+        }
+      },
+      {
+        "id": "SYN-AV06-5",
+        "family": "AV06",
+        "category": "availability",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.052223100323751354,
+            "availability": 0.48856481206303826,
+            "data_exposure": 0.0590596737307915,
+            "malware": 0.25400915815277525,
+            "other": 0.14218594066063955,
+            "phishing": 0.003957315069003974
+          },
+          "severity": {
+            "1": 0.24626429205926095,
+            "2": 0.25460461900759246,
+            "3": 0.23711195919144587,
+            "4": 0.26201912974170066
+          }
+        }
+      },
+      {
+        "id": "SYN-OT02-1",
+        "family": "OT02",
+        "category": "other",
+        "severity": 1,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.13438822500067565,
+            "availability": 0.11362294206001392,
+            "data_exposure": 0.033040020921061404,
+            "malware": 0.16215883468433526,
+            "other": 0.5274526046660901,
+            "phishing": 0.029337372667823634
+          },
+          "severity": {
+            "1": 0.23985751151998302,
+            "2": 0.26125358528170844,
+            "3": 0.2537181524720263,
+            "4": 0.2451707507262824
+          }
+        }
+      },
+      {
+        "id": "SYN-OT02-2",
+        "family": "OT02",
+        "category": "other",
+        "severity": 1,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.0910730194035824,
+            "availability": 0.2163233278775051,
+            "data_exposure": 0.03890652571332511,
+            "malware": 0.0892508163324757,
+            "other": 0.535650653321059,
+            "phishing": 0.028795657352052712
+          },
+          "severity": {
+            "1": 0.24084174712844025,
+            "2": 0.26196716086120947,
+            "3": 0.2517472364243505,
+            "4": 0.24544385558599985
+          }
+        }
+      },
+      {
+        "id": "SYN-OT02-3",
+        "family": "OT02",
+        "category": "other",
+        "severity": 1,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.08726545477043332,
+            "availability": 0.09659490294590903,
+            "data_exposure": 0.013769446694799752,
+            "malware": 0.09945059017759862,
+            "other": 0.6894036590545594,
+            "phishing": 0.013515946356699936
+          },
+          "severity": {
+            "1": 0.24216801525501333,
+            "2": 0.26181919176246216,
+            "3": 0.2514677802363137,
+            "4": 0.2445450127462109
+          }
+        }
+      },
+      {
+        "id": "SYN-OT02-4",
+        "family": "OT02",
+        "category": "other",
+        "severity": 1,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.08746664610299677,
+            "availability": 0.08673360259876214,
+            "data_exposure": 0.018484774972909505,
+            "malware": 0.10370466391965202,
+            "other": 0.6831877525507892,
+            "phishing": 0.02042255985489034
+          },
+          "severity": {
+            "1": 0.2418580782032036,
+            "2": 0.260809882159272,
+            "3": 0.2527681378681664,
+            "4": 0.24456390176935808
+          }
+        }
+      },
+      {
+        "id": "SYN-OT02-5",
+        "family": "OT02",
+        "category": "other",
+        "severity": 1,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.09948437552485109,
+            "availability": 0.28401679148423475,
+            "data_exposure": 0.019641742974567767,
+            "malware": 0.07962136372671803,
+            "other": 0.4935199296233531,
+            "phishing": 0.023715796666275258
+          },
+          "severity": {
+            "1": 0.24300197246213168,
+            "2": 0.2623993289654339,
+            "3": 0.24988612906531152,
+            "4": 0.24471256950712295
+          }
+        }
+      },
+      {
+        "id": "SYN-OT10-1",
+        "family": "OT10",
+        "category": "other",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.012071423141565148,
+            "availability": 0.005956823878479285,
+            "data_exposure": 0.21864924730993943,
+            "malware": 0.07814356042103285,
+            "other": 0.6619232597905548,
+            "phishing": 0.023255685458428554
+          },
+          "severity": {
+            "1": 0.24780476689190528,
+            "2": 0.2591698239693976,
+            "3": 0.24959370252918084,
+            "4": 0.24343170660951627
+          }
+        }
+      },
+      {
+        "id": "SYN-OT10-2",
+        "family": "OT10",
+        "category": "other",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.008929991822318177,
+            "availability": 0.00639672301291609,
+            "data_exposure": 0.234560067299916,
+            "malware": 0.050444945207371236,
+            "other": 0.6738656241227001,
+            "phishing": 0.025802648534778243
+          },
+          "severity": {
+            "1": 0.2489373922015438,
+            "2": 0.2600698984836607,
+            "3": 0.24896114114720322,
+            "4": 0.24203156816759228
+          }
+        }
+      },
+      {
+        "id": "SYN-OT10-3",
+        "family": "OT10",
+        "category": "other",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.011487181686530776,
+            "availability": 0.0047322121266692415,
+            "data_exposure": 0.09587734216421344,
+            "malware": 0.061707123985926586,
+            "other": 0.8089983408416157,
+            "phishing": 0.017197799195044296
+          },
+          "severity": {
+            "1": 0.2483121817453691,
+            "2": 0.25929121142059525,
+            "3": 0.24931128916703346,
+            "4": 0.24308531766700217
+          }
+        }
+      },
+      {
+        "id": "SYN-OT10-4",
+        "family": "OT10",
+        "category": "other",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.01086025455740692,
+            "availability": 0.005845594053886038,
+            "data_exposure": 0.2367725853676211,
+            "malware": 0.0677838751029099,
+            "other": 0.6476251926784792,
+            "phishing": 0.031112498239696987
+          },
+          "severity": {
+            "1": 0.24870035902567772,
+            "2": 0.2593761084722773,
+            "3": 0.248490388259349,
+            "4": 0.24343314424269596
+          }
+        }
+      },
+      {
+        "id": "SYN-OT10-5",
+        "family": "OT10",
+        "category": "other",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "account_compromise": 0.01564014112673866,
+            "availability": 0.008136421290611342,
+            "data_exposure": 0.1938597204329417,
+            "malware": 0.044430178619557496,
+            "other": 0.7182000325346908,
+            "phishing": 0.01973350599546016
+          },
+          "severity": {
+            "1": 0.24930512520596862,
+            "2": 0.2579490890369607,
+            "3": 0.2501882845250714,
+            "4": 0.24255750123199926
+          }
+        }
+      }
+    ],
+    "network": [
+      {
+        "id": "SYN-PH07-1",
+        "family": "PH07",
+        "category": "phishing",
+        "severity": 2,
+        "predicted_category": "availability",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.058056645942180435,
+            "account_compromise": 0.039173226218205,
+            "malware": 0.06495097829993089,
+            "data_exposure": 0.18186657599238978,
+            "availability": 0.3968983581927116,
+            "other": 0.25905421535458234
+          },
+          "severity": {
+            "1": 0.08548985216703085,
+            "2": 0.11001959340174652,
+            "3": 0.4081628176041897,
+            "4": 0.396327736827033
+          }
+        }
+      },
+      {
+        "id": "SYN-PH07-2",
+        "family": "PH07",
+        "category": "phishing",
+        "severity": 2,
+        "predicted_category": "availability",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.058056645942180435,
+            "account_compromise": 0.039173226218205,
+            "malware": 0.06495097829993089,
+            "data_exposure": 0.18186657599238978,
+            "availability": 0.3968983581927116,
+            "other": 0.25905421535458234
+          },
+          "severity": {
+            "1": 0.08548985216703085,
+            "2": 0.11001959340174652,
+            "3": 0.4081628176041897,
+            "4": 0.396327736827033
+          }
+        }
+      },
+      {
+        "id": "SYN-PH07-3",
+        "family": "PH07",
+        "category": "phishing",
+        "severity": 2,
+        "predicted_category": "availability",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.058056645942180435,
+            "account_compromise": 0.039173226218205,
+            "malware": 0.06495097829993089,
+            "data_exposure": 0.18186657599238978,
+            "availability": 0.3968983581927116,
+            "other": 0.25905421535458234
+          },
+          "severity": {
+            "1": 0.08548985216703085,
+            "2": 0.11001959340174652,
+            "3": 0.4081628176041897,
+            "4": 0.396327736827033
+          }
+        }
+      },
+      {
+        "id": "SYN-PH07-4",
+        "family": "PH07",
+        "category": "phishing",
+        "severity": 2,
+        "predicted_category": "availability",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.058056645942180435,
+            "account_compromise": 0.039173226218205,
+            "malware": 0.06495097829993089,
+            "data_exposure": 0.18186657599238978,
+            "availability": 0.3968983581927116,
+            "other": 0.25905421535458234
+          },
+          "severity": {
+            "1": 0.08548985216703085,
+            "2": 0.11001959340174652,
+            "3": 0.4081628176041897,
+            "4": 0.396327736827033
+          }
+        }
+      },
+      {
+        "id": "SYN-PH07-5",
+        "family": "PH07",
+        "category": "phishing",
+        "severity": 2,
+        "predicted_category": "availability",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.058056645942180435,
+            "account_compromise": 0.039173226218205,
+            "malware": 0.06495097829993089,
+            "data_exposure": 0.18186657599238978,
+            "availability": 0.3968983581927116,
+            "other": 0.25905421535458234
+          },
+          "severity": {
+            "1": 0.08548985216703085,
+            "2": 0.11001959340174652,
+            "3": 0.4081628176041897,
+            "4": 0.396327736827033
+          }
+        }
+      },
+      {
+        "id": "SYN-PH09-1",
+        "family": "PH09",
+        "category": "phishing",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.03258680528185067,
+            "account_compromise": 0.02924762109414651,
+            "malware": 0.06496833030848825,
+            "data_exposure": 0.23678391292628295,
+            "availability": 0.42943626598181156,
+            "other": 0.20697706440742
+          },
+          "severity": {
+            "1": 0.01435227562256401,
+            "2": 0.007103998933379327,
+            "3": 0.146836105822882,
+            "4": 0.8317076196211747
+          }
+        }
+      },
+      {
+        "id": "SYN-PH09-2",
+        "family": "PH09",
+        "category": "phishing",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.03258680528185067,
+            "account_compromise": 0.02924762109414651,
+            "malware": 0.06496833030848825,
+            "data_exposure": 0.23678391292628295,
+            "availability": 0.42943626598181156,
+            "other": 0.20697706440742
+          },
+          "severity": {
+            "1": 0.01435227562256401,
+            "2": 0.007103998933379327,
+            "3": 0.146836105822882,
+            "4": 0.8317076196211747
+          }
+        }
+      },
+      {
+        "id": "SYN-PH09-3",
+        "family": "PH09",
+        "category": "phishing",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.03258680528185067,
+            "account_compromise": 0.02924762109414651,
+            "malware": 0.06496833030848825,
+            "data_exposure": 0.23678391292628295,
+            "availability": 0.42943626598181156,
+            "other": 0.20697706440742
+          },
+          "severity": {
+            "1": 0.01435227562256401,
+            "2": 0.007103998933379327,
+            "3": 0.146836105822882,
+            "4": 0.8317076196211747
+          }
+        }
+      },
+      {
+        "id": "SYN-PH09-4",
+        "family": "PH09",
+        "category": "phishing",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.03258680528185067,
+            "account_compromise": 0.02924762109414651,
+            "malware": 0.06496833030848825,
+            "data_exposure": 0.23678391292628295,
+            "availability": 0.42943626598181156,
+            "other": 0.20697706440742
+          },
+          "severity": {
+            "1": 0.01435227562256401,
+            "2": 0.007103998933379327,
+            "3": 0.146836105822882,
+            "4": 0.8317076196211747
+          }
+        }
+      },
+      {
+        "id": "SYN-PH09-5",
+        "family": "PH09",
+        "category": "phishing",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.03258680528185067,
+            "account_compromise": 0.02924762109414651,
+            "malware": 0.06496833030848825,
+            "data_exposure": 0.23678391292628295,
+            "availability": 0.42943626598181156,
+            "other": 0.20697706440742
+          },
+          "severity": {
+            "1": 0.01435227562256401,
+            "2": 0.007103998933379327,
+            "3": 0.146836105822882,
+            "4": 0.8317076196211747
+          }
+        }
+      },
+      {
+        "id": "SYN-AC05-1",
+        "family": "AC05",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.11583934412878492,
+            "account_compromise": 0.6833234333461959,
+            "malware": 0.03425475159133912,
+            "data_exposure": 0.023764634215106044,
+            "availability": 0.05654596895863889,
+            "other": 0.08627186775993491
+          },
+          "severity": {
+            "1": 0.07048895022357611,
+            "2": 0.07312620085680217,
+            "3": 0.6195418544361021,
+            "4": 0.23684299448351961
+          }
+        }
+      },
+      {
+        "id": "SYN-AC05-2",
+        "family": "AC05",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.11583934412878492,
+            "account_compromise": 0.6833234333461959,
+            "malware": 0.03425475159133912,
+            "data_exposure": 0.023764634215106044,
+            "availability": 0.05654596895863889,
+            "other": 0.08627186775993491
+          },
+          "severity": {
+            "1": 0.07048895022357611,
+            "2": 0.07312620085680217,
+            "3": 0.6195418544361021,
+            "4": 0.23684299448351961
+          }
+        }
+      },
+      {
+        "id": "SYN-AC05-3",
+        "family": "AC05",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.11583934412878492,
+            "account_compromise": 0.6833234333461959,
+            "malware": 0.03425475159133912,
+            "data_exposure": 0.023764634215106044,
+            "availability": 0.05654596895863889,
+            "other": 0.08627186775993491
+          },
+          "severity": {
+            "1": 0.07048895022357611,
+            "2": 0.07312620085680217,
+            "3": 0.6195418544361021,
+            "4": 0.23684299448351961
+          }
+        }
+      },
+      {
+        "id": "SYN-AC05-4",
+        "family": "AC05",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.11583934412878492,
+            "account_compromise": 0.6833234333461959,
+            "malware": 0.03425475159133912,
+            "data_exposure": 0.023764634215106044,
+            "availability": 0.05654596895863889,
+            "other": 0.08627186775993491
+          },
+          "severity": {
+            "1": 0.07048895022357611,
+            "2": 0.07312620085680217,
+            "3": 0.6195418544361021,
+            "4": 0.23684299448351961
+          }
+        }
+      },
+      {
+        "id": "SYN-AC05-5",
+        "family": "AC05",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.11583934412878492,
+            "account_compromise": 0.6833234333461959,
+            "malware": 0.03425475159133912,
+            "data_exposure": 0.023764634215106044,
+            "availability": 0.05654596895863889,
+            "other": 0.08627186775993491
+          },
+          "severity": {
+            "1": 0.07048895022357611,
+            "2": 0.07312620085680217,
+            "3": 0.6195418544361021,
+            "4": 0.23684299448351961
+          }
+        }
+      },
+      {
+        "id": "SYN-AC06-1",
+        "family": "AC06",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.014871503922534229,
+            "account_compromise": 0.5605998053108662,
+            "malware": 0.022236993715704104,
+            "data_exposure": 0.09262292845443983,
+            "availability": 0.16798288383788276,
+            "other": 0.14168588475857288
+          },
+          "severity": {
+            "1": 0.009958590410713456,
+            "2": 0.005927008014661679,
+            "3": 0.2532315578979535,
+            "4": 0.7308828436766713
+          }
+        }
+      },
+      {
+        "id": "SYN-AC06-2",
+        "family": "AC06",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.014871503922534229,
+            "account_compromise": 0.5605998053108662,
+            "malware": 0.022236993715704104,
+            "data_exposure": 0.09262292845443983,
+            "availability": 0.16798288383788276,
+            "other": 0.14168588475857288
+          },
+          "severity": {
+            "1": 0.009958590410713456,
+            "2": 0.005927008014661679,
+            "3": 0.2532315578979535,
+            "4": 0.7308828436766713
+          }
+        }
+      },
+      {
+        "id": "SYN-AC06-3",
+        "family": "AC06",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.014871503922534229,
+            "account_compromise": 0.5605998053108662,
+            "malware": 0.022236993715704104,
+            "data_exposure": 0.09262292845443983,
+            "availability": 0.16798288383788276,
+            "other": 0.14168588475857288
+          },
+          "severity": {
+            "1": 0.009958590410713456,
+            "2": 0.005927008014661679,
+            "3": 0.2532315578979535,
+            "4": 0.7308828436766713
+          }
+        }
+      },
+      {
+        "id": "SYN-AC06-4",
+        "family": "AC06",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.014871503922534229,
+            "account_compromise": 0.5605998053108662,
+            "malware": 0.022236993715704104,
+            "data_exposure": 0.09262292845443983,
+            "availability": 0.16798288383788276,
+            "other": 0.14168588475857288
+          },
+          "severity": {
+            "1": 0.009958590410713456,
+            "2": 0.005927008014661679,
+            "3": 0.2532315578979535,
+            "4": 0.7308828436766713
+          }
+        }
+      },
+      {
+        "id": "SYN-AC06-5",
+        "family": "AC06",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.014871503922534229,
+            "account_compromise": 0.5605998053108662,
+            "malware": 0.022236993715704104,
+            "data_exposure": 0.09262292845443983,
+            "availability": 0.16798288383788276,
+            "other": 0.14168588475857288
+          },
+          "severity": {
+            "1": 0.009958590410713456,
+            "2": 0.005927008014661679,
+            "3": 0.2532315578979535,
+            "4": 0.7308828436766713
+          }
+        }
+      },
+      {
+        "id": "SYN-MA05-1",
+        "family": "MA05",
+        "category": "malware",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.004402549288508389,
+            "account_compromise": 0.026061996819458744,
+            "malware": 0.701169304105808,
+            "data_exposure": 0.008632985893394446,
+            "availability": 0.22085402965128223,
+            "other": 0.03887913424154817
+          },
+          "severity": {
+            "1": 0.001691389335712947,
+            "2": 0.0010456201191937173,
+            "3": 0.07499886129726908,
+            "4": 0.9222641292478243
+          }
+        }
+      },
+      {
+        "id": "SYN-MA05-2",
+        "family": "MA05",
+        "category": "malware",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.004402549288508389,
+            "account_compromise": 0.026061996819458744,
+            "malware": 0.701169304105808,
+            "data_exposure": 0.008632985893394446,
+            "availability": 0.22085402965128223,
+            "other": 0.03887913424154817
+          },
+          "severity": {
+            "1": 0.001691389335712947,
+            "2": 0.0010456201191937173,
+            "3": 0.07499886129726908,
+            "4": 0.9222641292478243
+          }
+        }
+      },
+      {
+        "id": "SYN-MA05-3",
+        "family": "MA05",
+        "category": "malware",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.004402549288508389,
+            "account_compromise": 0.026061996819458744,
+            "malware": 0.701169304105808,
+            "data_exposure": 0.008632985893394446,
+            "availability": 0.22085402965128223,
+            "other": 0.03887913424154817
+          },
+          "severity": {
+            "1": 0.001691389335712947,
+            "2": 0.0010456201191937173,
+            "3": 0.07499886129726908,
+            "4": 0.9222641292478243
+          }
+        }
+      },
+      {
+        "id": "SYN-MA05-4",
+        "family": "MA05",
+        "category": "malware",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.004402549288508389,
+            "account_compromise": 0.026061996819458744,
+            "malware": 0.701169304105808,
+            "data_exposure": 0.008632985893394446,
+            "availability": 0.22085402965128223,
+            "other": 0.03887913424154817
+          },
+          "severity": {
+            "1": 0.001691389335712947,
+            "2": 0.0010456201191937173,
+            "3": 0.07499886129726908,
+            "4": 0.9222641292478243
+          }
+        }
+      },
+      {
+        "id": "SYN-MA05-5",
+        "family": "MA05",
+        "category": "malware",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.004402549288508389,
+            "account_compromise": 0.026061996819458744,
+            "malware": 0.701169304105808,
+            "data_exposure": 0.008632985893394446,
+            "availability": 0.22085402965128223,
+            "other": 0.03887913424154817
+          },
+          "severity": {
+            "1": 0.001691389335712947,
+            "2": 0.0010456201191937173,
+            "3": 0.07499886129726908,
+            "4": 0.9222641292478243
+          }
+        }
+      },
+      {
+        "id": "SYN-MA10-1",
+        "family": "MA10",
+        "category": "malware",
+        "severity": 4,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.004402549288508389,
+            "account_compromise": 0.026061996819458744,
+            "malware": 0.701169304105808,
+            "data_exposure": 0.008632985893394446,
+            "availability": 0.22085402965128223,
+            "other": 0.03887913424154817
+          },
+          "severity": {
+            "1": 0.001691389335712947,
+            "2": 0.0010456201191937173,
+            "3": 0.07499886129726908,
+            "4": 0.9222641292478243
+          }
+        }
+      },
+      {
+        "id": "SYN-MA10-2",
+        "family": "MA10",
+        "category": "malware",
+        "severity": 4,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.004402549288508389,
+            "account_compromise": 0.026061996819458744,
+            "malware": 0.701169304105808,
+            "data_exposure": 0.008632985893394446,
+            "availability": 0.22085402965128223,
+            "other": 0.03887913424154817
+          },
+          "severity": {
+            "1": 0.001691389335712947,
+            "2": 0.0010456201191937173,
+            "3": 0.07499886129726908,
+            "4": 0.9222641292478243
+          }
+        }
+      },
+      {
+        "id": "SYN-MA10-3",
+        "family": "MA10",
+        "category": "malware",
+        "severity": 4,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.004402549288508389,
+            "account_compromise": 0.026061996819458744,
+            "malware": 0.701169304105808,
+            "data_exposure": 0.008632985893394446,
+            "availability": 0.22085402965128223,
+            "other": 0.03887913424154817
+          },
+          "severity": {
+            "1": 0.001691389335712947,
+            "2": 0.0010456201191937173,
+            "3": 0.07499886129726908,
+            "4": 0.9222641292478243
+          }
+        }
+      },
+      {
+        "id": "SYN-MA10-4",
+        "family": "MA10",
+        "category": "malware",
+        "severity": 4,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.004402549288508389,
+            "account_compromise": 0.026061996819458744,
+            "malware": 0.701169304105808,
+            "data_exposure": 0.008632985893394446,
+            "availability": 0.22085402965128223,
+            "other": 0.03887913424154817
+          },
+          "severity": {
+            "1": 0.001691389335712947,
+            "2": 0.0010456201191937173,
+            "3": 0.07499886129726908,
+            "4": 0.9222641292478243
+          }
+        }
+      },
+      {
+        "id": "SYN-MA10-5",
+        "family": "MA10",
+        "category": "malware",
+        "severity": 4,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.004402549288508389,
+            "account_compromise": 0.026061996819458744,
+            "malware": 0.701169304105808,
+            "data_exposure": 0.008632985893394446,
+            "availability": 0.22085402965128223,
+            "other": 0.03887913424154817
+          },
+          "severity": {
+            "1": 0.001691389335712947,
+            "2": 0.0010456201191937173,
+            "3": 0.07499886129726908,
+            "4": 0.9222641292478243
+          }
+        }
+      },
+      {
+        "id": "SYN-DE02-1",
+        "family": "DE02",
+        "category": "data_exposure",
+        "severity": 2,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.016270904720011085,
+            "account_compromise": 0.005651818875532477,
+            "malware": 0.02132303249946391,
+            "data_exposure": 0.6526726091444958,
+            "availability": 0.11422280179410028,
+            "other": 0.1898588329663965
+          },
+          "severity": {
+            "1": 0.30113340122085713,
+            "2": 0.5712657332996927,
+            "3": 0.12288619249821586,
+            "4": 0.00471467298123442
+          }
+        }
+      },
+      {
+        "id": "SYN-DE02-2",
+        "family": "DE02",
+        "category": "data_exposure",
+        "severity": 2,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.016270904720011085,
+            "account_compromise": 0.005651818875532477,
+            "malware": 0.02132303249946391,
+            "data_exposure": 0.6526726091444958,
+            "availability": 0.11422280179410028,
+            "other": 0.1898588329663965
+          },
+          "severity": {
+            "1": 0.30113340122085713,
+            "2": 0.5712657332996927,
+            "3": 0.12288619249821586,
+            "4": 0.00471467298123442
+          }
+        }
+      },
+      {
+        "id": "SYN-DE02-3",
+        "family": "DE02",
+        "category": "data_exposure",
+        "severity": 2,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.016270904720011085,
+            "account_compromise": 0.005651818875532477,
+            "malware": 0.02132303249946391,
+            "data_exposure": 0.6526726091444958,
+            "availability": 0.11422280179410028,
+            "other": 0.1898588329663965
+          },
+          "severity": {
+            "1": 0.30113340122085713,
+            "2": 0.5712657332996927,
+            "3": 0.12288619249821586,
+            "4": 0.00471467298123442
+          }
+        }
+      },
+      {
+        "id": "SYN-DE02-4",
+        "family": "DE02",
+        "category": "data_exposure",
+        "severity": 2,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.016270904720011085,
+            "account_compromise": 0.005651818875532477,
+            "malware": 0.02132303249946391,
+            "data_exposure": 0.6526726091444958,
+            "availability": 0.11422280179410028,
+            "other": 0.1898588329663965
+          },
+          "severity": {
+            "1": 0.30113340122085713,
+            "2": 0.5712657332996927,
+            "3": 0.12288619249821586,
+            "4": 0.00471467298123442
+          }
+        }
+      },
+      {
+        "id": "SYN-DE02-5",
+        "family": "DE02",
+        "category": "data_exposure",
+        "severity": 2,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.016270904720011085,
+            "account_compromise": 0.005651818875532477,
+            "malware": 0.02132303249946391,
+            "data_exposure": 0.6526726091444958,
+            "availability": 0.11422280179410028,
+            "other": 0.1898588329663965
+          },
+          "severity": {
+            "1": 0.30113340122085713,
+            "2": 0.5712657332996927,
+            "3": 0.12288619249821586,
+            "4": 0.00471467298123442
+          }
+        }
+      },
+      {
+        "id": "SYN-DE10-1",
+        "family": "DE10",
+        "category": "data_exposure",
+        "severity": 4,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.005941619940199205,
+            "account_compromise": 0.004677233552677619,
+            "malware": 0.005816298355632216,
+            "data_exposure": 0.9120148225057136,
+            "availability": 0.04061928072143077,
+            "other": 0.030930744924346613
+          },
+          "severity": {
+            "1": 0.017394215597989208,
+            "2": 0.03749742295000679,
+            "3": 0.4140624062195382,
+            "4": 0.5310459552324658
+          }
+        }
+      },
+      {
+        "id": "SYN-DE10-2",
+        "family": "DE10",
+        "category": "data_exposure",
+        "severity": 4,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.005941619940199205,
+            "account_compromise": 0.004677233552677619,
+            "malware": 0.005816298355632216,
+            "data_exposure": 0.9120148225057136,
+            "availability": 0.04061928072143077,
+            "other": 0.030930744924346613
+          },
+          "severity": {
+            "1": 0.017394215597989208,
+            "2": 0.03749742295000679,
+            "3": 0.4140624062195382,
+            "4": 0.5310459552324658
+          }
+        }
+      },
+      {
+        "id": "SYN-DE10-3",
+        "family": "DE10",
+        "category": "data_exposure",
+        "severity": 4,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.005941619940199205,
+            "account_compromise": 0.004677233552677619,
+            "malware": 0.005816298355632216,
+            "data_exposure": 0.9120148225057136,
+            "availability": 0.04061928072143077,
+            "other": 0.030930744924346613
+          },
+          "severity": {
+            "1": 0.017394215597989208,
+            "2": 0.03749742295000679,
+            "3": 0.4140624062195382,
+            "4": 0.5310459552324658
+          }
+        }
+      },
+      {
+        "id": "SYN-DE10-4",
+        "family": "DE10",
+        "category": "data_exposure",
+        "severity": 4,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.005941619940199205,
+            "account_compromise": 0.004677233552677619,
+            "malware": 0.005816298355632216,
+            "data_exposure": 0.9120148225057136,
+            "availability": 0.04061928072143077,
+            "other": 0.030930744924346613
+          },
+          "severity": {
+            "1": 0.017394215597989208,
+            "2": 0.03749742295000679,
+            "3": 0.4140624062195382,
+            "4": 0.5310459552324658
+          }
+        }
+      },
+      {
+        "id": "SYN-DE10-5",
+        "family": "DE10",
+        "category": "data_exposure",
+        "severity": 4,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.005941619940199205,
+            "account_compromise": 0.004677233552677619,
+            "malware": 0.005816298355632216,
+            "data_exposure": 0.9120148225057136,
+            "availability": 0.04061928072143077,
+            "other": 0.030930744924346613
+          },
+          "severity": {
+            "1": 0.017394215597989208,
+            "2": 0.03749742295000679,
+            "3": 0.4140624062195382,
+            "4": 0.5310459552324658
+          }
+        }
+      },
+      {
+        "id": "SYN-AV04-1",
+        "family": "AV04",
+        "category": "availability",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.04845945042629076,
+            "account_compromise": 0.014428069594876252,
+            "malware": 0.07257845156313239,
+            "data_exposure": 0.03967035524226136,
+            "availability": 0.3401884711601622,
+            "other": 0.484675202013277
+          },
+          "severity": {
+            "1": 0.4511161297487972,
+            "2": 0.510888935753054,
+            "3": 0.036922443525019,
+            "4": 0.0010724909731297703
+          }
+        }
+      },
+      {
+        "id": "SYN-AV04-2",
+        "family": "AV04",
+        "category": "availability",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.04845945042629076,
+            "account_compromise": 0.014428069594876252,
+            "malware": 0.07257845156313239,
+            "data_exposure": 0.03967035524226136,
+            "availability": 0.3401884711601622,
+            "other": 0.484675202013277
+          },
+          "severity": {
+            "1": 0.4511161297487972,
+            "2": 0.510888935753054,
+            "3": 0.036922443525019,
+            "4": 0.0010724909731297703
+          }
+        }
+      },
+      {
+        "id": "SYN-AV04-3",
+        "family": "AV04",
+        "category": "availability",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.04845945042629076,
+            "account_compromise": 0.014428069594876252,
+            "malware": 0.07257845156313239,
+            "data_exposure": 0.03967035524226136,
+            "availability": 0.3401884711601622,
+            "other": 0.484675202013277
+          },
+          "severity": {
+            "1": 0.4511161297487972,
+            "2": 0.510888935753054,
+            "3": 0.036922443525019,
+            "4": 0.0010724909731297703
+          }
+        }
+      },
+      {
+        "id": "SYN-AV04-4",
+        "family": "AV04",
+        "category": "availability",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.04845945042629076,
+            "account_compromise": 0.014428069594876252,
+            "malware": 0.07257845156313239,
+            "data_exposure": 0.03967035524226136,
+            "availability": 0.3401884711601622,
+            "other": 0.484675202013277
+          },
+          "severity": {
+            "1": 0.4511161297487972,
+            "2": 0.510888935753054,
+            "3": 0.036922443525019,
+            "4": 0.0010724909731297703
+          }
+        }
+      },
+      {
+        "id": "SYN-AV04-5",
+        "family": "AV04",
+        "category": "availability",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.04845945042629076,
+            "account_compromise": 0.014428069594876252,
+            "malware": 0.07257845156313239,
+            "data_exposure": 0.03967035524226136,
+            "availability": 0.3401884711601622,
+            "other": 0.484675202013277
+          },
+          "severity": {
+            "1": 0.4511161297487972,
+            "2": 0.510888935753054,
+            "3": 0.036922443525019,
+            "4": 0.0010724909731297703
+          }
+        }
+      },
+      {
+        "id": "SYN-AV06-1",
+        "family": "AV06",
+        "category": "availability",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.010311740273410296,
+            "account_compromise": 0.036625762656675144,
+            "malware": 0.1094861980761846,
+            "data_exposure": 0.028308496617786456,
+            "availability": 0.7242043052788494,
+            "other": 0.09106349709709415
+          },
+          "severity": {
+            "1": 0.00248469934748,
+            "2": 0.0012339952228485641,
+            "3": 0.08128792562411397,
+            "4": 0.9149933798055575
+          }
+        }
+      },
+      {
+        "id": "SYN-AV06-2",
+        "family": "AV06",
+        "category": "availability",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.010311740273410296,
+            "account_compromise": 0.036625762656675144,
+            "malware": 0.1094861980761846,
+            "data_exposure": 0.028308496617786456,
+            "availability": 0.7242043052788494,
+            "other": 0.09106349709709415
+          },
+          "severity": {
+            "1": 0.00248469934748,
+            "2": 0.0012339952228485641,
+            "3": 0.08128792562411397,
+            "4": 0.9149933798055575
+          }
+        }
+      },
+      {
+        "id": "SYN-AV06-3",
+        "family": "AV06",
+        "category": "availability",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.010311740273410296,
+            "account_compromise": 0.036625762656675144,
+            "malware": 0.1094861980761846,
+            "data_exposure": 0.028308496617786456,
+            "availability": 0.7242043052788494,
+            "other": 0.09106349709709415
+          },
+          "severity": {
+            "1": 0.00248469934748,
+            "2": 0.0012339952228485641,
+            "3": 0.08128792562411397,
+            "4": 0.9149933798055575
+          }
+        }
+      },
+      {
+        "id": "SYN-AV06-4",
+        "family": "AV06",
+        "category": "availability",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.010311740273410296,
+            "account_compromise": 0.036625762656675144,
+            "malware": 0.1094861980761846,
+            "data_exposure": 0.028308496617786456,
+            "availability": 0.7242043052788494,
+            "other": 0.09106349709709415
+          },
+          "severity": {
+            "1": 0.00248469934748,
+            "2": 0.0012339952228485641,
+            "3": 0.08128792562411397,
+            "4": 0.9149933798055575
+          }
+        }
+      },
+      {
+        "id": "SYN-AV06-5",
+        "family": "AV06",
+        "category": "availability",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.010311740273410296,
+            "account_compromise": 0.036625762656675144,
+            "malware": 0.1094861980761846,
+            "data_exposure": 0.028308496617786456,
+            "availability": 0.7242043052788494,
+            "other": 0.09106349709709415
+          },
+          "severity": {
+            "1": 0.00248469934748,
+            "2": 0.0012339952228485641,
+            "3": 0.08128792562411397,
+            "4": 0.9149933798055575
+          }
+        }
+      },
+      {
+        "id": "SYN-OT02-1",
+        "family": "OT02",
+        "category": "other",
+        "severity": 1,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.04845945042629076,
+            "account_compromise": 0.014428069594876252,
+            "malware": 0.07257845156313239,
+            "data_exposure": 0.03967035524226136,
+            "availability": 0.3401884711601622,
+            "other": 0.484675202013277
+          },
+          "severity": {
+            "1": 0.4511161297487972,
+            "2": 0.510888935753054,
+            "3": 0.036922443525019,
+            "4": 0.0010724909731297703
+          }
+        }
+      },
+      {
+        "id": "SYN-OT02-2",
+        "family": "OT02",
+        "category": "other",
+        "severity": 1,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.04845945042629076,
+            "account_compromise": 0.014428069594876252,
+            "malware": 0.07257845156313239,
+            "data_exposure": 0.03967035524226136,
+            "availability": 0.3401884711601622,
+            "other": 0.484675202013277
+          },
+          "severity": {
+            "1": 0.4511161297487972,
+            "2": 0.510888935753054,
+            "3": 0.036922443525019,
+            "4": 0.0010724909731297703
+          }
+        }
+      },
+      {
+        "id": "SYN-OT02-3",
+        "family": "OT02",
+        "category": "other",
+        "severity": 1,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.04845945042629076,
+            "account_compromise": 0.014428069594876252,
+            "malware": 0.07257845156313239,
+            "data_exposure": 0.03967035524226136,
+            "availability": 0.3401884711601622,
+            "other": 0.484675202013277
+          },
+          "severity": {
+            "1": 0.4511161297487972,
+            "2": 0.510888935753054,
+            "3": 0.036922443525019,
+            "4": 0.0010724909731297703
+          }
+        }
+      },
+      {
+        "id": "SYN-OT02-4",
+        "family": "OT02",
+        "category": "other",
+        "severity": 1,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.04845945042629076,
+            "account_compromise": 0.014428069594876252,
+            "malware": 0.07257845156313239,
+            "data_exposure": 0.03967035524226136,
+            "availability": 0.3401884711601622,
+            "other": 0.484675202013277
+          },
+          "severity": {
+            "1": 0.4511161297487972,
+            "2": 0.510888935753054,
+            "3": 0.036922443525019,
+            "4": 0.0010724909731297703
+          }
+        }
+      },
+      {
+        "id": "SYN-OT02-5",
+        "family": "OT02",
+        "category": "other",
+        "severity": 1,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.04845945042629076,
+            "account_compromise": 0.014428069594876252,
+            "malware": 0.07257845156313239,
+            "data_exposure": 0.03967035524226136,
+            "availability": 0.3401884711601622,
+            "other": 0.484675202013277
+          },
+          "severity": {
+            "1": 0.4511161297487972,
+            "2": 0.510888935753054,
+            "3": 0.036922443525019,
+            "4": 0.0010724909731297703
+          }
+        }
+      },
+      {
+        "id": "SYN-OT10-1",
+        "family": "OT10",
+        "category": "other",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.04594833911785749,
+            "account_compromise": 0.10805106293052599,
+            "malware": 0.06212360430137783,
+            "data_exposure": 0.044092455168250735,
+            "availability": 0.29884952322514696,
+            "other": 0.44093501525684103
+          },
+          "severity": {
+            "1": 0.3917227592861054,
+            "2": 0.48102147733742734,
+            "3": 0.11580537166911953,
+            "4": 0.01145039170734774
+          }
+        }
+      },
+      {
+        "id": "SYN-OT10-2",
+        "family": "OT10",
+        "category": "other",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.04594833911785749,
+            "account_compromise": 0.10805106293052599,
+            "malware": 0.06212360430137783,
+            "data_exposure": 0.044092455168250735,
+            "availability": 0.29884952322514696,
+            "other": 0.44093501525684103
+          },
+          "severity": {
+            "1": 0.3917227592861054,
+            "2": 0.48102147733742734,
+            "3": 0.11580537166911953,
+            "4": 0.01145039170734774
+          }
+        }
+      },
+      {
+        "id": "SYN-OT10-3",
+        "family": "OT10",
+        "category": "other",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.04594833911785749,
+            "account_compromise": 0.10805106293052599,
+            "malware": 0.06212360430137783,
+            "data_exposure": 0.044092455168250735,
+            "availability": 0.29884952322514696,
+            "other": 0.44093501525684103
+          },
+          "severity": {
+            "1": 0.3917227592861054,
+            "2": 0.48102147733742734,
+            "3": 0.11580537166911953,
+            "4": 0.01145039170734774
+          }
+        }
+      },
+      {
+        "id": "SYN-OT10-4",
+        "family": "OT10",
+        "category": "other",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.04594833911785749,
+            "account_compromise": 0.10805106293052599,
+            "malware": 0.06212360430137783,
+            "data_exposure": 0.044092455168250735,
+            "availability": 0.29884952322514696,
+            "other": 0.44093501525684103
+          },
+          "severity": {
+            "1": 0.3917227592861054,
+            "2": 0.48102147733742734,
+            "3": 0.11580537166911953,
+            "4": 0.01145039170734774
+          }
+        }
+      },
+      {
+        "id": "SYN-OT10-5",
+        "family": "OT10",
+        "category": "other",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.04594833911785749,
+            "account_compromise": 0.10805106293052599,
+            "malware": 0.06212360430137783,
+            "data_exposure": 0.044092455168250735,
+            "availability": 0.29884952322514696,
+            "other": 0.44093501525684103
+          },
+          "severity": {
+            "1": 0.3917227592861054,
+            "2": 0.48102147733742734,
+            "3": 0.11580537166911953,
+            "4": 0.01145039170734774
+          }
+        }
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "SYN-PH07-1",
+        "family": "PH07",
+        "category": "phishing",
+        "severity": 2,
+        "predicted_category": "availability",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.20206464659763249,
+            "account_compromise": 0.06400510085343186,
+            "malware": 0.08046674660421635,
+            "data_exposure": 0.22538748714813253,
+            "availability": 0.3000977424764589,
+            "other": 0.12797827632012793
+          },
+          "severity": {
+            "1": 0.05559715219358665,
+            "2": 0.1057903708306702,
+            "3": 0.4681031935781336,
+            "4": 0.37050928339760963
+          }
+        }
+      },
+      {
+        "id": "SYN-PH07-2",
+        "family": "PH07",
+        "category": "phishing",
+        "severity": 2,
+        "predicted_category": "phishing",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.3192431816678841,
+            "account_compromise": 0.06069954464622098,
+            "malware": 0.07183538337220698,
+            "data_exposure": 0.18315181765727256,
+            "availability": 0.25237095120667363,
+            "other": 0.11269912144974167
+          },
+          "severity": {
+            "1": 0.050084353641893384,
+            "2": 0.11318055644478672,
+            "3": 0.5024826391543441,
+            "4": 0.33425245075897586
+          }
+        }
+      },
+      {
+        "id": "SYN-PH07-3",
+        "family": "PH07",
+        "category": "phishing",
+        "severity": 2,
+        "predicted_category": "availability",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.15750804672028434,
+            "account_compromise": 0.08424244336022274,
+            "malware": 0.08435527999113496,
+            "data_exposure": 0.20749010722723593,
+            "availability": 0.3242112397317135,
+            "other": 0.14219288296940855
+          },
+          "severity": {
+            "1": 0.05980048516117945,
+            "2": 0.105045128713978,
+            "3": 0.45962892918639897,
+            "4": 0.37552545693844364
+          }
+        }
+      },
+      {
+        "id": "SYN-PH07-4",
+        "family": "PH07",
+        "category": "phishing",
+        "severity": 2,
+        "predicted_category": "availability",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.20918448368982273,
+            "account_compromise": 0.06896282087600389,
+            "malware": 0.08130500846690397,
+            "data_exposure": 0.19812419841960172,
+            "availability": 0.30886808533822874,
+            "other": 0.13355540320943898
+          },
+          "severity": {
+            "1": 0.05731461230806352,
+            "2": 0.10825007585098999,
+            "3": 0.4708035942093599,
+            "4": 0.3636317176315867
+          }
+        }
+      },
+      {
+        "id": "SYN-PH07-5",
+        "family": "PH07",
+        "category": "phishing",
+        "severity": 2,
+        "predicted_category": "availability",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.15889516384853886,
+            "account_compromise": 0.06774562788087274,
+            "malware": 0.07776784230440262,
+            "data_exposure": 0.18525737917372156,
+            "availability": 0.39646099441995675,
+            "other": 0.11387299237250746
+          },
+          "severity": {
+            "1": 0.058995896918771724,
+            "2": 0.10425309173724023,
+            "3": 0.4565762715469538,
+            "4": 0.38017473979703426
+          }
+        }
+      },
+      {
+        "id": "SYN-PH09-1",
+        "family": "PH09",
+        "category": "phishing",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.020271579501968905,
+            "account_compromise": 0.034545093750617754,
+            "malware": 0.021548160288930893,
+            "data_exposure": 0.19085964280438011,
+            "availability": 0.6057846757019584,
+            "other": 0.12699084795214396
+          },
+          "severity": {
+            "1": 0.012791622146303326,
+            "2": 0.006135750560515822,
+            "3": 0.14355126083011086,
+            "4": 0.83752136646307
+          }
+        }
+      },
+      {
+        "id": "SYN-PH09-2",
+        "family": "PH09",
+        "category": "phishing",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.01587126033604067,
+            "account_compromise": 0.02784352520457793,
+            "malware": 0.01804906453651139,
+            "data_exposure": 0.15699392707652599,
+            "availability": 0.6509318992495761,
+            "other": 0.13031032359676795
+          },
+          "severity": {
+            "1": 0.013356899280683496,
+            "2": 0.006231406165127301,
+            "3": 0.1413902374663814,
+            "4": 0.8390214570878078
+          }
+        }
+      },
+      {
+        "id": "SYN-PH09-3",
+        "family": "PH09",
+        "category": "phishing",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.01671468973179752,
+            "account_compromise": 0.048505069427002945,
+            "malware": 0.023600152661402803,
+            "data_exposure": 0.15537314019783344,
+            "availability": 0.5984018254159669,
+            "other": 0.15740512256599642
+          },
+          "severity": {
+            "1": 0.013970073670805239,
+            "2": 0.006491167360555023,
+            "3": 0.14641956884672108,
+            "4": 0.8331191901219187
+          }
+        }
+      },
+      {
+        "id": "SYN-PH09-4",
+        "family": "PH09",
+        "category": "phishing",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.022259729590378242,
+            "account_compromise": 0.0357516874587771,
+            "malware": 0.02288675067540435,
+            "data_exposure": 0.18367395544403983,
+            "availability": 0.5948188940250103,
+            "other": 0.14060898280639014
+          },
+          "severity": {
+            "1": 0.013241125890906794,
+            "2": 0.006311162983979118,
+            "3": 0.14476289314871704,
+            "4": 0.835684817976397
+          }
+        }
+      },
+      {
+        "id": "SYN-PH09-5",
+        "family": "PH09",
+        "category": "phishing",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.02083858025829376,
+            "account_compromise": 0.029935500788499995,
+            "malware": 0.020050676152040193,
+            "data_exposure": 0.1766712304028661,
+            "availability": 0.6481551227121359,
+            "other": 0.104348889686164
+          },
+          "severity": {
+            "1": 0.01230533122169166,
+            "2": 0.006004715444755592,
+            "3": 0.14263708234170433,
+            "4": 0.8390528709918484
+          }
+        }
+      },
+      {
+        "id": "SYN-AC05-1",
+        "family": "AC05",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.07519203904581384,
+            "account_compromise": 0.6841356206252907,
+            "malware": 0.054362036096936316,
+            "data_exposure": 0.005166746093671017,
+            "availability": 0.01371660422566498,
+            "other": 0.16742695391262302
+          },
+          "severity": {
+            "1": 0.09299170141427464,
+            "2": 0.07807152202505079,
+            "3": 0.5973798702414553,
+            "4": 0.23155690631921932
+          }
+        }
+      },
+      {
+        "id": "SYN-AC05-2",
+        "family": "AC05",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.04753992598097905,
+            "account_compromise": 0.6918628823179923,
+            "malware": 0.03937587010396896,
+            "data_exposure": 0.004679606618042182,
+            "availability": 0.015168691781817623,
+            "other": 0.20137302319719996
+          },
+          "severity": {
+            "1": 0.10416749766223292,
+            "2": 0.07614859349552786,
+            "3": 0.5876822763967899,
+            "4": 0.2320016324454492
+          }
+        }
+      },
+      {
+        "id": "SYN-AC05-3",
+        "family": "AC05",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.05154404088015181,
+            "account_compromise": 0.6756690448726332,
+            "malware": 0.0486717762865902,
+            "data_exposure": 0.004858157867802162,
+            "availability": 0.013024531743073275,
+            "other": 0.20623244834974924
+          },
+          "severity": {
+            "1": 0.10574858980485999,
+            "2": 0.07828088640882971,
+            "3": 0.5830420293588865,
+            "4": 0.23292849442742386
+          }
+        }
+      },
+      {
+        "id": "SYN-AC05-4",
+        "family": "AC05",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.0824534998088225,
+            "account_compromise": 0.6313227779278359,
+            "malware": 0.04738868658824992,
+            "data_exposure": 0.005573174581618154,
+            "availability": 0.01344732905417959,
+            "other": 0.21981453203929407
+          },
+          "severity": {
+            "1": 0.11028131819656424,
+            "2": 0.08232116810962153,
+            "3": 0.5768743538254503,
+            "4": 0.230523159868364
+          }
+        }
+      },
+      {
+        "id": "SYN-AC05-5",
+        "family": "AC05",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 3,
+        "posterior": {
+          "category": {
+            "phishing": 0.0594670903076619,
+            "account_compromise": 0.6507473750201103,
+            "malware": 0.049081677506111164,
+            "data_exposure": 0.006263016484250624,
+            "availability": 0.012435249435830811,
+            "other": 0.22200559124603525
+          },
+          "severity": {
+            "1": 0.11093203624196292,
+            "2": 0.08045766284310875,
+            "3": 0.5757631146596922,
+            "4": 0.23284718625523618
+          }
+        }
+      },
+      {
+        "id": "SYN-AC06-1",
+        "family": "AC06",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.009089371532637851,
+            "account_compromise": 0.848027280061081,
+            "malware": 0.0019624634719689173,
+            "data_exposure": 0.03726044860186647,
+            "availability": 0.06449047396850442,
+            "other": 0.039169962363941435
+          },
+          "severity": {
+            "1": 0.005282400410270596,
+            "2": 0.0047014760848925535,
+            "3": 0.3105163803098767,
+            "4": 0.6794997431949601
+          }
+        }
+      },
+      {
+        "id": "SYN-AC06-2",
+        "family": "AC06",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.009583797227875937,
+            "account_compromise": 0.8013244223727308,
+            "malware": 0.003945312762339569,
+            "data_exposure": 0.040821239459813,
+            "availability": 0.09718227314608222,
+            "other": 0.04714295503115851
+          },
+          "severity": {
+            "1": 0.005851163050919671,
+            "2": 0.004834627998837722,
+            "3": 0.3010184031848534,
+            "4": 0.6882958057653892
+          }
+        }
+      },
+      {
+        "id": "SYN-AC06-3",
+        "family": "AC06",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.0058788441272302075,
+            "account_compromise": 0.8592101943021714,
+            "malware": 0.001795805633387846,
+            "data_exposure": 0.024270628011223882,
+            "availability": 0.061210377303103934,
+            "other": 0.04763415062288272
+          },
+          "severity": {
+            "1": 0.005604094650919127,
+            "2": 0.0047720066413849856,
+            "3": 0.3121901934778952,
+            "4": 0.6774337052298007
+          }
+        }
+      },
+      {
+        "id": "SYN-AC06-4",
+        "family": "AC06",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.012428289680675763,
+            "account_compromise": 0.8100799504700509,
+            "malware": 0.004478040721333668,
+            "data_exposure": 0.03858112108548716,
+            "availability": 0.08503499491903015,
+            "other": 0.049397603123422534
+          },
+          "severity": {
+            "1": 0.005845689569172821,
+            "2": 0.004888871842068994,
+            "3": 0.3038047173318508,
+            "4": 0.6854607212569074
+          }
+        }
+      },
+      {
+        "id": "SYN-AC06-5",
+        "family": "AC06",
+        "category": "account_compromise",
+        "severity": 3,
+        "predicted_category": "account_compromise",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.010989647276810323,
+            "account_compromise": 0.8618339935180469,
+            "malware": 0.0030199224150572637,
+            "data_exposure": 0.035590768453819914,
+            "availability": 0.04867556875887543,
+            "other": 0.039890099577390245
+          },
+          "severity": {
+            "1": 0.005186356470029602,
+            "2": 0.004727029773202934,
+            "3": 0.31402453026426713,
+            "4": 0.6760620834925004
+          }
+        }
+      },
+      {
+        "id": "SYN-MA05-1",
+        "family": "MA05",
+        "category": "malware",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.00018138197019891368,
+            "account_compromise": 0.0029141829428188906,
+            "malware": 0.9665195087399101,
+            "data_exposure": 0.0003805261657351421,
+            "availability": 0.026026500983201667,
+            "other": 0.003977899198135339
+          },
+          "severity": {
+            "1": 0.001229859150543028,
+            "2": 0.0009083366168049333,
+            "3": 0.07160177739399616,
+            "4": 0.9262600268386558
+          }
+        }
+      },
+      {
+        "id": "SYN-MA05-2",
+        "family": "MA05",
+        "category": "malware",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.00022766043901148388,
+            "account_compromise": 0.005436864594564135,
+            "malware": 0.9232576688775411,
+            "data_exposure": 0.0005247686072411554,
+            "availability": 0.06500606055822161,
+            "other": 0.0055469769234205955
+          },
+          "severity": {
+            "1": 0.0012610854078747291,
+            "2": 0.0009088044289159619,
+            "3": 0.07167205681366746,
+            "4": 0.9261580533495418
+          }
+        }
+      },
+      {
+        "id": "SYN-MA05-3",
+        "family": "MA05",
+        "category": "malware",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.00020882887359549451,
+            "account_compromise": 0.004179583492910737,
+            "malware": 0.9544597010900604,
+            "data_exposure": 0.00044670842471107564,
+            "availability": 0.035590859213986005,
+            "other": 0.005114318904736369
+          },
+          "severity": {
+            "1": 0.0012449735511402625,
+            "2": 0.0009114403331070359,
+            "3": 0.07166604582177391,
+            "4": 0.9261775402939788
+          }
+        }
+      },
+      {
+        "id": "SYN-MA05-4",
+        "family": "MA05",
+        "category": "malware",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.00024164165505655944,
+            "account_compromise": 0.003195351024025766,
+            "malware": 0.959868383837018,
+            "data_exposure": 0.0004975385650734875,
+            "availability": 0.03142064028682634,
+            "other": 0.004776444631999852
+          },
+          "severity": {
+            "1": 0.0012403663865758103,
+            "2": 0.0009110886757212651,
+            "3": 0.07167631196545847,
+            "4": 0.9261722329722445
+          }
+        }
+      },
+      {
+        "id": "SYN-MA05-5",
+        "family": "MA05",
+        "category": "malware",
+        "severity": 3,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.00022994729145270514,
+            "account_compromise": 0.004604460248554764,
+            "malware": 0.9593823051362442,
+            "data_exposure": 0.0005114809674022659,
+            "availability": 0.03186740471955228,
+            "other": 0.0034044016367937705
+          },
+          "severity": {
+            "1": 0.0012273430485750135,
+            "2": 0.0009054412261799797,
+            "3": 0.07152083149232402,
+            "4": 0.926346384232921
+          }
+        }
+      },
+      {
+        "id": "SYN-MA10-1",
+        "family": "MA10",
+        "category": "malware",
+        "severity": 4,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.0006812100183785104,
+            "account_compromise": 0.009259965136716094,
+            "malware": 0.8144449965546585,
+            "data_exposure": 0.003440847211070392,
+            "availability": 0.16256675667719028,
+            "other": 0.009606224401986099
+          },
+          "severity": {
+            "1": 0.001350145029155421,
+            "2": 0.0009168660291893948,
+            "3": 0.07217389533210405,
+            "4": 0.9255590936095511
+          }
+        }
+      },
+      {
+        "id": "SYN-MA10-2",
+        "family": "MA10",
+        "category": "malware",
+        "severity": 4,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.0007417724373997318,
+            "account_compromise": 0.011897096674405605,
+            "malware": 0.5523425204081143,
+            "data_exposure": 0.0030417206256717114,
+            "availability": 0.4198350677856632,
+            "other": 0.01214182206874548
+          },
+          "severity": {
+            "1": 0.0014747791344835546,
+            "2": 0.0008875532691903067,
+            "3": 0.07227751934088723,
+            "4": 0.9253601482554389
+          }
+        }
+      },
+      {
+        "id": "SYN-MA10-3",
+        "family": "MA10",
+        "category": "malware",
+        "severity": 4,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.0003703333209751197,
+            "account_compromise": 0.010772520590119196,
+            "malware": 0.8090529520031172,
+            "data_exposure": 0.0017085578916209185,
+            "availability": 0.16766204462732018,
+            "other": 0.0104335915668474
+          },
+          "severity": {
+            "1": 0.0013531713715509836,
+            "2": 0.0009147162735668162,
+            "3": 0.07202169122768215,
+            "4": 0.9257104211272001
+          }
+        }
+      },
+      {
+        "id": "SYN-MA10-4",
+        "family": "MA10",
+        "category": "malware",
+        "severity": 4,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.000583944579437828,
+            "account_compromise": 0.009640435288898883,
+            "malware": 0.8099845827418116,
+            "data_exposure": 0.002867331008598545,
+            "availability": 0.16514882572744255,
+            "other": 0.0117748806538105
+          },
+          "severity": {
+            "1": 0.001369801501059382,
+            "2": 0.0009234911503496089,
+            "3": 0.0722835523452318,
+            "4": 0.9254231550033593
+          }
+        }
+      },
+      {
+        "id": "SYN-MA10-5",
+        "family": "MA10",
+        "category": "malware",
+        "severity": 4,
+        "predicted_category": "malware",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.0005967378707658497,
+            "account_compromise": 0.010864914808269678,
+            "malware": 0.7908057185803741,
+            "data_exposure": 0.0019554101421820546,
+            "availability": 0.18888182949091215,
+            "other": 0.006895389107496243
+          },
+          "severity": {
+            "1": 0.0013293059525168304,
+            "2": 0.0008990331335632335,
+            "3": 0.07177888092394206,
+            "4": 0.9259927799899779
+          }
+        }
+      },
+      {
+        "id": "SYN-DE02-1",
+        "family": "DE02",
+        "category": "data_exposure",
+        "severity": 2,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.005951886724399021,
+            "account_compromise": 0.0020198546811030105,
+            "malware": 0.011710771411331058,
+            "data_exposure": 0.8817832971789661,
+            "availability": 0.04010608154841734,
+            "other": 0.05842810845578356
+          },
+          "severity": {
+            "1": 0.23921779566969376,
+            "2": 0.5992328291491851,
+            "3": 0.15545884851162925,
+            "4": 0.006090526669492044
+          }
+        }
+      },
+      {
+        "id": "SYN-DE02-2",
+        "family": "DE02",
+        "category": "data_exposure",
+        "severity": 2,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.005819317980354448,
+            "account_compromise": 0.0017735433295560563,
+            "malware": 0.01142997435293479,
+            "data_exposure": 0.8693864438923002,
+            "availability": 0.04036768112774369,
+            "other": 0.0712230393171108
+          },
+          "severity": {
+            "1": 0.24376331914503999,
+            "2": 0.5967470094421461,
+            "3": 0.15347815637905013,
+            "4": 0.006011515033763734
+          }
+        }
+      },
+      {
+        "id": "SYN-DE02-3",
+        "family": "DE02",
+        "category": "data_exposure",
+        "severity": 2,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.007127519486153412,
+            "account_compromise": 0.0031199346241307076,
+            "malware": 0.015192222856561625,
+            "data_exposure": 0.8281761953762256,
+            "availability": 0.05525235884090027,
+            "other": 0.0911317688160284
+          },
+          "severity": {
+            "1": 0.25387551001597936,
+            "2": 0.5925933739711704,
+            "3": 0.14776363317784666,
+            "4": 0.005767482835003759
+          }
+        }
+      },
+      {
+        "id": "SYN-DE02-4",
+        "family": "DE02",
+        "category": "data_exposure",
+        "severity": 2,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.00723047704591139,
+            "account_compromise": 0.0018741762850492452,
+            "malware": 0.012104546810937573,
+            "data_exposure": 0.8826706268178,
+            "availability": 0.04003984463809668,
+            "other": 0.056080328402205254
+          },
+          "severity": {
+            "1": 0.23819963258773535,
+            "2": 0.6000501243711434,
+            "3": 0.15565407909937767,
+            "4": 0.00609616394174365
+          }
+        }
+      },
+      {
+        "id": "SYN-DE02-5",
+        "family": "DE02",
+        "category": "data_exposure",
+        "severity": 2,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.006416075242184073,
+            "account_compromise": 0.001840694149638773,
+            "malware": 0.011325530282948193,
+            "data_exposure": 0.9066677508566097,
+            "availability": 0.029653623502337915,
+            "other": 0.04409632596628146
+          },
+          "severity": {
+            "1": 0.2316309774056828,
+            "2": 0.6030591810669046,
+            "3": 0.15907148557634943,
+            "4": 0.006238355951063232
+          }
+        }
+      },
+      {
+        "id": "SYN-DE10-1",
+        "family": "DE10",
+        "category": "data_exposure",
+        "severity": 4,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.0011556339264557846,
+            "account_compromise": 0.000891747217005197,
+            "malware": 0.0010728943535935039,
+            "data_exposure": 0.9678444494616206,
+            "availability": 0.01663456179088895,
+            "other": 0.012400713250435918
+          },
+          "severity": {
+            "1": 0.012180817471018002,
+            "2": 0.0318442195220756,
+            "3": 0.4139984375224954,
+            "4": 0.5419765254844111
+          }
+        }
+      },
+      {
+        "id": "SYN-DE10-2",
+        "family": "DE10",
+        "category": "data_exposure",
+        "severity": 4,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.001160148740989007,
+            "account_compromise": 0.0010384621490311479,
+            "malware": 0.000970004614131163,
+            "data_exposure": 0.9671831316871551,
+            "availability": 0.016730818009797442,
+            "other": 0.012917434798896092
+          },
+          "severity": {
+            "1": 0.01228399463813451,
+            "2": 0.03190962398451349,
+            "3": 0.4139999512144366,
+            "4": 0.5418064301629154
+          }
+        }
+      },
+      {
+        "id": "SYN-DE10-3",
+        "family": "DE10",
+        "category": "data_exposure",
+        "severity": 4,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.0010598207994526074,
+            "account_compromise": 0.0014047027445330334,
+            "malware": 0.0016621176193203475,
+            "data_exposure": 0.9634502671574855,
+            "availability": 0.015532158536386603,
+            "other": 0.016890933142821963
+          },
+          "severity": {
+            "1": 0.012969792590764771,
+            "2": 0.032518294121237336,
+            "3": 0.4137186010091512,
+            "4": 0.5407933122788466
+          }
+        }
+      },
+      {
+        "id": "SYN-DE10-4",
+        "family": "DE10",
+        "category": "data_exposure",
+        "severity": 4,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.0014776377285635476,
+            "account_compromise": 0.0010445293486701405,
+            "malware": 0.0013507219624282992,
+            "data_exposure": 0.9664210206431865,
+            "availability": 0.014329964808370302,
+            "other": 0.015376125508781237
+          },
+          "severity": {
+            "1": 0.01259923622619225,
+            "2": 0.03221440534178073,
+            "3": 0.4139041391536477,
+            "4": 0.5412822192783794
+          }
+        }
+      },
+      {
+        "id": "SYN-DE10-5",
+        "family": "DE10",
+        "category": "data_exposure",
+        "severity": 4,
+        "predicted_category": "data_exposure",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.001241762000281356,
+            "account_compromise": 0.0011083546842412674,
+            "malware": 0.0012262990742649498,
+            "data_exposure": 0.9662611157995025,
+            "availability": 0.017956963602556494,
+            "other": 0.012205504839153534
+          },
+          "severity": {
+            "1": 0.012235371100723138,
+            "2": 0.03194165533747101,
+            "3": 0.4140672097291521,
+            "4": 0.5417557638326537
+          }
+        }
+      },
+      {
+        "id": "SYN-AV04-1",
+        "family": "AV04",
+        "category": "availability",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 1,
+        "posterior": {
+          "category": {
+            "phishing": 0.010277957422850937,
+            "account_compromise": 0.002867709961898198,
+            "malware": 0.020510295319962814,
+            "data_exposure": 0.007480554135701285,
+            "availability": 0.33012301469867156,
+            "other": 0.6287404684609152
+          },
+          "severity": {
+            "1": 0.507761518199847,
+            "2": 0.46458347196104677,
+            "3": 0.026840549173305382,
+            "4": 0.0008144606658009467
+          }
+        }
+      },
+      {
+        "id": "SYN-AV04-2",
+        "family": "AV04",
+        "category": "availability",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 1,
+        "posterior": {
+          "category": {
+            "phishing": 0.009497416337161717,
+            "account_compromise": 0.0034153937396936658,
+            "malware": 0.015011179734242703,
+            "data_exposure": 0.005086770180107969,
+            "availability": 0.33945899670365165,
+            "other": 0.6275302433051423
+          },
+          "severity": {
+            "1": 0.5102384725103344,
+            "2": 0.46228379569417244,
+            "3": 0.026671953432472043,
+            "4": 0.0008057783630210717
+          }
+        }
+      },
+      {
+        "id": "SYN-AV04-3",
+        "family": "AV04",
+        "category": "availability",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 1,
+        "posterior": {
+          "category": {
+            "phishing": 0.006258055205396213,
+            "account_compromise": 0.0028127520865712475,
+            "malware": 0.01680618259496455,
+            "data_exposure": 0.004508670184840083,
+            "availability": 0.3115234294587671,
+            "other": 0.6580909104694608
+          },
+          "severity": {
+            "1": 0.5141407866475337,
+            "2": 0.45948482033799465,
+            "3": 0.025598626797296343,
+            "4": 0.0007757662171753765
+          }
+        }
+      },
+      {
+        "id": "SYN-AV04-4",
+        "family": "AV04",
+        "category": "availability",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 1,
+        "posterior": {
+          "category": {
+            "phishing": 0.009550372457563306,
+            "account_compromise": 0.002407061122037596,
+            "malware": 0.02084701177974005,
+            "data_exposure": 0.005599836239816156,
+            "availability": 0.2929021729249685,
+            "other": 0.6686935454758745
+          },
+          "severity": {
+            "1": 0.5124519420677237,
+            "2": 0.4613058918792241,
+            "3": 0.0254753469798196,
+            "4": 0.0007668190732326698
+          }
+        }
+      },
+      {
+        "id": "SYN-AV04-5",
+        "family": "AV04",
+        "category": "availability",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 1,
+        "posterior": {
+          "category": {
+            "phishing": 0.009349056983346446,
+            "account_compromise": 0.0029504486718938206,
+            "malware": 0.018064337982464648,
+            "data_exposure": 0.009717151818363936,
+            "availability": 0.3877000168893237,
+            "other": 0.5722189876546074
+          },
+          "severity": {
+            "1": 0.5027532021603522,
+            "2": 0.46776463469499574,
+            "3": 0.02860017656659591,
+            "4": 0.0008819865780562927
+          }
+        }
+      },
+      {
+        "id": "SYN-AV06-1",
+        "family": "AV06",
+        "category": "availability",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.0013647283156396673,
+            "account_compromise": 0.014235344555563929,
+            "malware": 0.1039794049549453,
+            "data_exposure": 0.014394963132223522,
+            "availability": 0.7919334491456547,
+            "other": 0.07409210989597274
+          },
+          "severity": {
+            "1": 0.0022573194818766413,
+            "2": 0.0010980045254017716,
+            "3": 0.07823398003552805,
+            "4": 0.9184106959571936
+          }
+        }
+      },
+      {
+        "id": "SYN-AV06-2",
+        "family": "AV06",
+        "category": "availability",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.0012853507037258352,
+            "account_compromise": 0.013246653169920195,
+            "malware": 0.11186428189859021,
+            "data_exposure": 0.014145389439625365,
+            "availability": 0.7900890672952563,
+            "other": 0.0693692574928822
+          },
+          "severity": {
+            "1": 0.002209808156240691,
+            "2": 0.0010790957748652299,
+            "3": 0.0778454360593871,
+            "4": 0.9188656600095071
+          }
+        }
+      },
+      {
+        "id": "SYN-AV06-3",
+        "family": "AV06",
+        "category": "availability",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.0012547754432306983,
+            "account_compromise": 0.014440481122043096,
+            "malware": 0.08852713607076011,
+            "data_exposure": 0.011648181460178538,
+            "availability": 0.8085363565061376,
+            "other": 0.07559306939764993
+          },
+          "severity": {
+            "1": 0.002269168010172645,
+            "2": 0.0010959055109417957,
+            "3": 0.07812843444875485,
+            "4": 0.9185064920301308
+          }
+        }
+      },
+      {
+        "id": "SYN-AV06-4",
+        "family": "AV06",
+        "category": "availability",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.0013627503586959016,
+            "account_compromise": 0.01298685881926273,
+            "malware": 0.11417182622186835,
+            "data_exposure": 0.013716122290881387,
+            "availability": 0.7789523261669712,
+            "other": 0.07881011614232046
+          },
+          "severity": {
+            "1": 0.002295555885027225,
+            "2": 0.0011173565685475932,
+            "3": 0.078607764293272,
+            "4": 0.9179793232531532
+          }
+        }
+      },
+      {
+        "id": "SYN-AV06-5",
+        "family": "AV06",
+        "category": "availability",
+        "severity": 3,
+        "predicted_category": "availability",
+        "predicted_severity": 4,
+        "posterior": {
+          "category": {
+            "phishing": 0.0010620206459992657,
+            "account_compromise": 0.013703095415916407,
+            "malware": 0.0836394844878832,
+            "data_exposure": 0.011263231411229199,
+            "availability": 0.8287487265975083,
+            "other": 0.06158344144146359
+          },
+          "severity": {
+            "1": 0.0021397314750754353,
+            "2": 0.0010365283253471788,
+            "3": 0.07694264543889125,
+            "4": 0.9198810947606861
+          }
+        }
+      },
+      {
+        "id": "SYN-OT02-1",
+        "family": "OT02",
+        "category": "other",
+        "severity": 1,
+        "predicted_category": "other",
+        "predicted_severity": 1,
+        "posterior": {
+          "category": {
+            "phishing": 0.015142884827204538,
+            "account_compromise": 0.009649578939703562,
+            "malware": 0.049365567828189516,
+            "data_exposure": 0.013155451936108545,
+            "availability": 0.20920503495213152,
+            "other": 0.7034814815166623
+          },
+          "severity": {
+            "1": 0.5005789154025301,
+            "2": 0.4723046499438398,
+            "3": 0.02635607383568727,
+            "4": 0.0007603608179429022
+          }
+        }
+      },
+      {
+        "id": "SYN-OT02-2",
+        "family": "OT02",
+        "category": "other",
+        "severity": 1,
+        "predicted_category": "other",
+        "predicted_severity": 1,
+        "posterior": {
+          "category": {
+            "phishing": 0.014002174168104127,
+            "account_compromise": 0.007414068400581114,
+            "malware": 0.03418171859242518,
+            "data_exposure": 0.013323882902045798,
+            "availability": 0.26941685457336456,
+            "other": 0.6616613013634792
+          },
+          "severity": {
+            "1": 0.5024797349104989,
+            "2": 0.469403506037367,
+            "3": 0.02730939229027103,
+            "4": 0.000807366761863155
+          }
+        }
+      },
+      {
+        "id": "SYN-OT02-3",
+        "family": "OT02",
+        "category": "other",
+        "severity": 1,
+        "predicted_category": "other",
+        "predicted_severity": 1,
+        "posterior": {
+          "category": {
+            "phishing": 0.009674952446886608,
+            "account_compromise": 0.007319417692908898,
+            "malware": 0.0363902560035957,
+            "data_exposure": 0.007994134647645274,
+            "availability": 0.18156988627302878,
+            "other": 0.7570513529359348
+          },
+          "severity": {
+            "1": 0.5141152127535998,
+            "2": 0.4612248828251086,
+            "3": 0.023968677627062486,
+            "4": 0.0006912267942291695
+          }
+        }
+      },
+      {
+        "id": "SYN-OT02-4",
+        "family": "OT02",
+        "category": "other",
+        "severity": 1,
+        "predicted_category": "other",
+        "predicted_severity": 1,
+        "posterior": {
+          "category": {
+            "phishing": 0.011996762993443922,
+            "account_compromise": 0.007391966179504963,
+            "malware": 0.037485555716198764,
+            "data_exposure": 0.009343372837863607,
+            "availability": 0.1735576616020377,
+            "other": 0.7602246806709511
+          },
+          "severity": {
+            "1": 0.5128565199309746,
+            "2": 0.46231374519510543,
+            "3": 0.024136780843814144,
+            "4": 0.0006929540301058405
+          }
+        }
+      },
+      {
+        "id": "SYN-OT02-5",
+        "family": "OT02",
+        "category": "other",
+        "severity": 1,
+        "predicted_category": "other",
+        "predicted_severity": 1,
+        "posterior": {
+          "category": {
+            "phishing": 0.012631166877651917,
+            "account_compromise": 0.007702501594047537,
+            "malware": 0.032091885851312694,
+            "data_exposure": 0.009410273169147923,
+            "availability": 0.3068581971958789,
+            "other": 0.631305975311961
+          },
+          "severity": {
+            "1": 0.5015794635467367,
+            "2": 0.4700039177869846,
+            "3": 0.027599451295875193,
+            "4": 0.0008171673704036814
+          }
+        }
+      },
+      {
+        "id": "SYN-OT10-1",
+        "family": "OT10",
+        "category": "other",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.014857434801879085,
+            "account_compromise": 0.025172000017199117,
+            "malware": 0.034090964659818604,
+            "data_exposure": 0.04371673493277196,
+            "availability": 0.04890681606367804,
+            "other": 0.8332560495246533
+          },
+          "severity": {
+            "1": 0.4780836331616979,
+            "2": 0.44492229012781204,
+            "3": 0.06895394404506294,
+            "4": 0.008040132665427024
+          }
+        }
+      },
+      {
+        "id": "SYN-OT10-2",
+        "family": "OT10",
+        "category": "other",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.015628172364681725,
+            "account_compromise": 0.021620254679918727,
+            "malware": 0.027352580740600995,
+            "data_exposure": 0.04521656346756813,
+            "availability": 0.050610143822882876,
+            "other": 0.8395722849243475
+          },
+          "severity": {
+            "1": 0.481122075405801,
+            "2": 0.4425389177447329,
+            "3": 0.06827770722824646,
+            "4": 0.008061299621219565
+          }
+        }
+      },
+      {
+        "id": "SYN-OT10-3",
+        "family": "OT10",
+        "category": "other",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.012038028222677556,
+            "account_compromise": 0.02313581970487359,
+            "malware": 0.02854302548961465,
+            "data_exposure": 0.02727541566821771,
+            "availability": 0.041070857652644024,
+            "other": 0.8679368532619726
+          },
+          "severity": {
+            "1": 0.48963278397153803,
+            "2": 0.440951025637415,
+            "3": 0.062350579351194764,
+            "4": 0.007065611039852104
+          }
+        }
+      },
+      {
+        "id": "SYN-OT10-4",
+        "family": "OT10",
+        "category": "other",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.01734166442071237,
+            "account_compromise": 0.024093648141991345,
+            "malware": 0.03204055013319871,
+            "data_exposure": 0.045907485728670774,
+            "availability": 0.04889004210793671,
+            "other": 0.8317266094674902
+          },
+          "severity": {
+            "1": 0.47739161711996175,
+            "2": 0.4449386043208058,
+            "3": 0.06953949386061917,
+            "4": 0.008130284698613257
+          }
+        }
+      },
+      {
+        "id": "SYN-OT10-5",
+        "family": "OT10",
+        "category": "other",
+        "severity": 2,
+        "predicted_category": "other",
+        "predicted_severity": 2,
+        "posterior": {
+          "category": {
+            "phishing": 0.013232006937432438,
+            "account_compromise": 0.027701491539422505,
+            "malware": 0.024852841827018534,
+            "data_exposure": 0.039798055131106014,
+            "availability": 0.05526154940192522,
+            "other": 0.8391540551630953
+          },
+          "severity": {
+            "1": 0.4824976094764958,
+            "2": 0.4411792867136802,
+            "3": 0.06844949878959679,
+            "4": 0.007873605020227064
+          }
+        }
+      }
+    ]
+  },
+  "review": {
+    "reviewer": "Codex assistant",
+    "records_checked": 300,
+    "candidate_review_status": "pending",
+    "holdout_status": "Previously exposed split reused after policy-based data corrections; descriptive comparison, not a new blind test"
+  }
+}

@@ -1,0 +1,18 @@
+services:
+  desk:
+    build: .
+    ports:
+      - "127.0.0.1:${DESK_PORT:-8008}:8008"
+    volumes:
+      - desk-data:/data
+    environment:
+      DESK_DATABASE: /data/desk.sqlite
+      DESK_INFERENCE: ${DESK_INFERENCE:-1}
+      DESK_ACK_MINUTES: ${DESK_ACK_MINUTES:-}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8008/health', timeout=2)"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+volumes:
+  desk-data:

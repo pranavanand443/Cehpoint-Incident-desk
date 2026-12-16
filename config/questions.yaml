@@ -1,0 +1,43 @@
+version: questions-v1
+questions:
+  - id: ransom_locked_files
+    text: Are files locked or encrypted with a demand for payment?
+    required: true
+    reason: Check whether this incident needs urgent human attention.
+  - id: exposed_information
+    text: Has private company or customer information been seen by someone who should not have access?
+    required: true
+    reason: Check whether private information may be at risk.
+  - id: unauthorized_account_activity
+    text: Have you noticed account activity that you did not authorize?
+    required: true
+    reason: Check whether someone else may be using the account.
+  - id: important_service_unavailable
+    text: Is an important service unavailable and preventing work?
+    required: true
+    reason: Check whether essential work is interrupted.
+  - id: issue_ongoing
+    text: Is the problem still happening?
+    required: true
+    reason: Check whether the impact is continuing.
+  - id: multiple_people_affected
+    text: Are other people affected as well as you?
+    required: true
+    reason: Establish how widely the incident is affecting work.
+  - id: clicked_suspicious_link
+    text: Did you open a link in an unexpected or suspicious message?
+    required: false
+    reason: Clarify how the incident may have started.
+  - id: entered_credentials
+    text: Did you enter a password on a page opened from that message?
+    required: false
+    eligible_when: {clicked_suspicious_link: true}
+    reason: Clarify whether an account password may have been exposed.
+  - id: suspicious_download
+    text: Did you download or open an unexpected file or program?
+    required: false
+    reason: Clarify whether a downloaded file may be involved.
+  - id: unable_to_work
+    text: Are you unable to continue your usual work?
+    required: false
+    reason: Understand the effect on your work.

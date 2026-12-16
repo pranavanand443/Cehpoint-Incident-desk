@@ -1,0 +1,18 @@
+version: rules-v1
+rules:
+  - id: HR-01
+    when: {ransom_locked_files: true}
+    severity_floor: 4
+    reason: Locked files with a ransom demand require urgent analyst attention.
+  - id: HR-02
+    when: {exposed_information: true, issue_ongoing: true}
+    severity_floor: 4
+    reason: Ongoing unauthorized exposure of private information requires urgent analyst attention.
+  - id: HR-03
+    when: {unauthorized_account_activity: true, issue_ongoing: true}
+    severity_floor: 3
+    reason: Ongoing unauthorized account activity requires prompt analyst attention.
+  - id: HR-04
+    when: {important_service_unavailable: true, multiple_people_affected: true}
+    severity_floor: 3
+    reason: An important service is unavailable to multiple people.

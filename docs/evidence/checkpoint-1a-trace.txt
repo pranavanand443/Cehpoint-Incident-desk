@@ -1,0 +1,303 @@
+{
+  "valid": true,
+  "states": 7,
+  "questions": 10,
+  "rules": 4,
+  "network_nodes": 12,
+  "config_hash": "0ea170cdeb16c28a7ab1ec3b0958ff10306ef4c4b977aa619d9521d0ca250c30"
+}
+{
+  "scope": "Executable mandatory-check trace; no inference or persistence yet",
+  "config_hash": "0ea170cdeb16c28a7ab1ec3b0958ff10306ef4c4b977aa619d9521d0ca250c30",
+  "state": "ADAPTIVE_QUESTIONS",
+  "severity_floor": 4,
+  "history": [
+    {
+      "sequence": 1,
+      "event": "start",
+      "at": "2026-12-10T06:54:09.471364+00:00",
+      "previous": "DRAFT",
+      "current": "REQUIRED_CHECKS",
+      "workflow_version": "workflow-v1"
+    },
+    {
+      "sequence": 2,
+      "event": "question_asked",
+      "at": "2026-12-10T06:54:09.471575+00:00",
+      "decision": {
+        "question_id": "ransom_locked_files",
+        "text": "Are files locked or encrypted with a demand for payment?",
+        "reason_type": "workflow_required",
+        "reason": "Check whether this incident needs urgent human attention.",
+        "config_hash": "0ea170cdeb16c28a7ab1ec3b0958ff10306ef4c4b977aa619d9521d0ca250c30",
+        "question_version": "questions-v1",
+        "evidence_at_ask": {},
+        "score": null
+      }
+    },
+    {
+      "sequence": 3,
+      "event": "answer_accepted",
+      "at": "2026-12-10T06:54:09.471592+00:00",
+      "question_id": "ransom_locked_files",
+      "answer": true,
+      "previous": null
+    },
+    {
+      "sequence": 4,
+      "event": "escalated",
+      "at": "2026-12-10T06:54:09.471602+00:00",
+      "rule": {
+        "id": "HR-01",
+        "when": {
+          "ransom_locked_files": true
+        },
+        "severity_floor": 4,
+        "reason": "Locked files with a ransom demand require urgent analyst attention.",
+        "rule_version": "rules-v1",
+        "evidence": {
+          "ransom_locked_files": true
+        }
+      }
+    },
+    {
+      "sequence": 5,
+      "event": "question_asked",
+      "at": "2026-12-10T06:54:09.471672+00:00",
+      "decision": {
+        "question_id": "exposed_information",
+        "text": "Has private company or customer information been seen by someone who should not have access?",
+        "reason_type": "workflow_required",
+        "reason": "Check whether private information may be at risk.",
+        "config_hash": "0ea170cdeb16c28a7ab1ec3b0958ff10306ef4c4b977aa619d9521d0ca250c30",
+        "question_version": "questions-v1",
+        "evidence_at_ask": {
+          "ransom_locked_files": true
+        },
+        "score": null
+      }
+    },
+    {
+      "sequence": 6,
+      "event": "answer_accepted",
+      "at": "2026-12-10T06:54:09.471678+00:00",
+      "question_id": "exposed_information",
+      "answer": false,
+      "previous": null
+    },
+    {
+      "sequence": 7,
+      "event": "question_asked",
+      "at": "2026-12-10T06:54:09.471750+00:00",
+      "decision": {
+        "question_id": "unauthorized_account_activity",
+        "text": "Have you noticed account activity that you did not authorize?",
+        "reason_type": "workflow_required",
+        "reason": "Check whether someone else may be using the account.",
+        "config_hash": "0ea170cdeb16c28a7ab1ec3b0958ff10306ef4c4b977aa619d9521d0ca250c30",
+        "question_version": "questions-v1",
+        "evidence_at_ask": {
+          "ransom_locked_files": true,
+          "exposed_information": false
+        },
+        "score": null
+      }
+    },
+    {
+      "sequence": 8,
+      "event": "answer_accepted",
+      "at": "2026-12-10T06:54:09.471755+00:00",
+      "question_id": "unauthorized_account_activity",
+      "answer": false,
+      "previous": null
+    },
+    {
+      "sequence": 9,
+      "event": "question_asked",
+      "at": "2026-12-10T06:54:09.471816+00:00",
+      "decision": {
+        "question_id": "important_service_unavailable",
+        "text": "Is an important service unavailable and preventing work?",
+        "reason_type": "workflow_required",
+        "reason": "Check whether essential work is interrupted.",
+        "config_hash": "0ea170cdeb16c28a7ab1ec3b0958ff10306ef4c4b977aa619d9521d0ca250c30",
+        "question_version": "questions-v1",
+        "evidence_at_ask": {
+          "ransom_locked_files": true,
+          "exposed_information": false,
+          "unauthorized_account_activity": false
+        },
+        "score": null
+      }
+    },
+    {
+      "sequence": 10,
+      "event": "answer_accepted",
+      "at": "2026-12-10T06:54:09.471820+00:00",
+      "question_id": "important_service_unavailable",
+      "answer": false,
+      "previous": null
+    },
+    {
+      "sequence": 11,
+      "event": "question_asked",
+      "at": "2026-12-10T06:54:09.471883+00:00",
+      "decision": {
+        "question_id": "issue_ongoing",
+        "text": "Is the problem still happening?",
+        "reason_type": "workflow_required",
+        "reason": "Check whether the impact is continuing.",
+        "config_hash": "0ea170cdeb16c28a7ab1ec3b0958ff10306ef4c4b977aa619d9521d0ca250c30",
+        "question_version": "questions-v1",
+        "evidence_at_ask": {
+          "ransom_locked_files": true,
+          "exposed_information": false,
+          "unauthorized_account_activity": false,
+          "important_service_unavailable": false
+        },
+        "score": null
+      }
+    },
+    {
+      "sequence": 12,
+      "event": "answer_accepted",
+      "at": "2026-12-10T06:54:09.471886+00:00",
+      "question_id": "issue_ongoing",
+      "answer": false,
+      "previous": null
+    },
+    {
+      "sequence": 13,
+      "event": "question_asked",
+      "at": "2026-12-10T06:54:09.471947+00:00",
+      "decision": {
+        "question_id": "multiple_people_affected",
+        "text": "Are other people affected as well as you?",
+        "reason_type": "workflow_required",
+        "reason": "Establish how widely the incident is affecting work.",
+        "config_hash": "0ea170cdeb16c28a7ab1ec3b0958ff10306ef4c4b977aa619d9521d0ca250c30",
+        "question_version": "questions-v1",
+        "evidence_at_ask": {
+          "ransom_locked_files": true,
+          "exposed_information": false,
+          "unauthorized_account_activity": false,
+          "important_service_unavailable": false,
+          "issue_ongoing": false
+        },
+        "score": null
+      }
+    },
+    {
+      "sequence": 14,
+      "event": "answer_accepted",
+      "at": "2026-12-10T06:54:09.471951+00:00",
+      "question_id": "multiple_people_affected",
+      "answer": false,
+      "previous": null
+    },
+    {
+      "sequence": 15,
+      "event": "checks_complete",
+      "at": "2026-12-10T06:54:09.471964+00:00",
+      "previous": "REQUIRED_CHECKS",
+      "current": "ADAPTIVE_QUESTIONS",
+      "workflow_version": "workflow-v1"
+    }
+  ],
+  "escalations": {
+    "HR-01": {
+      "id": "HR-01",
+      "when": {
+        "ransom_locked_files": true
+      },
+      "severity_floor": 4,
+      "reason": "Locked files with a ransom demand require urgent analyst attention.",
+      "rule_version": "rules-v1",
+      "evidence": {
+        "ransom_locked_files": true
+      }
+    }
+  },
+  "decisions": [
+    {
+      "question_id": "ransom_locked_files",
+      "text": "Are files locked or encrypted with a demand for payment?",
+      "reason_type": "workflow_required",
+      "reason": "Check whether this incident needs urgent human attention.",
+      "config_hash": "0ea170cdeb16c28a7ab1ec3b0958ff10306ef4c4b977aa619d9521d0ca250c30",
+      "question_version": "questions-v1",
+      "evidence_at_ask": {},
+      "score": null
+    },
+    {
+      "question_id": "exposed_information",
+      "text": "Has private company or customer information been seen by someone who should not have access?",
+      "reason_type": "workflow_required",
+      "reason": "Check whether private information may be at risk.",
+      "config_hash": "0ea170cdeb16c28a7ab1ec3b0958ff10306ef4c4b977aa619d9521d0ca250c30",
+      "question_version": "questions-v1",
+      "evidence_at_ask": {
+        "ransom_locked_files": true
+      },
+      "score": null
+    },
+    {
+      "question_id": "unauthorized_account_activity",
+      "text": "Have you noticed account activity that you did not authorize?",
+      "reason_type": "workflow_required",
+      "reason": "Check whether someone else may be using the account.",
+      "config_hash": "0ea170cdeb16c28a7ab1ec3b0958ff10306ef4c4b977aa619d9521d0ca250c30",
+      "question_version": "questions-v1",
+      "evidence_at_ask": {
+        "ransom_locked_files": true,
+        "exposed_information": false
+      },
+      "score": null
+    },
+    {
+      "question_id": "important_service_unavailable",
+      "text": "Is an important service unavailable and preventing work?",
+      "reason_type": "workflow_required",
+      "reason": "Check whether essential work is interrupted.",
+      "config_hash": "0ea170cdeb16c28a7ab1ec3b0958ff10306ef4c4b977aa619d9521d0ca250c30",
+      "question_version": "questions-v1",
+      "evidence_at_ask": {
+        "ransom_locked_files": true,
+        "exposed_information": false,
+        "unauthorized_account_activity": false
+      },
+      "score": null
+    },
+    {
+      "question_id": "issue_ongoing",
+      "text": "Is the problem still happening?",
+      "reason_type": "workflow_required",
+      "reason": "Check whether the impact is continuing.",
+      "config_hash": "0ea170cdeb16c28a7ab1ec3b0958ff10306ef4c4b977aa619d9521d0ca250c30",
+      "question_version": "questions-v1",
+      "evidence_at_ask": {
+        "ransom_locked_files": true,
+        "exposed_information": false,
+        "unauthorized_account_activity": false,
+        "important_service_unavailable": false
+      },
+      "score": null
+    },
+    {
+      "question_id": "multiple_people_affected",
+      "text": "Are other people affected as well as you?",
+      "reason_type": "workflow_required",
+      "reason": "Establish how widely the incident is affecting work.",
+      "config_hash": "0ea170cdeb16c28a7ab1ec3b0958ff10306ef4c4b977aa619d9521d0ca250c30",
+      "question_version": "questions-v1",
+      "evidence_at_ask": {
+        "ransom_locked_files": true,
+        "exposed_information": false,
+        "unauthorized_account_activity": false,
+        "important_service_unavailable": false,
+        "issue_ongoing": false
+      },
+      "score": null
+    }
+  ]
+}

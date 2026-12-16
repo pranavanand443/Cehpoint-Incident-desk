@@ -1,0 +1,14 @@
+<header class="mast">
+ <a href="/" class="brand"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true"><path fill="#096958" d="M17 1 32 7V16Q32 28 17 35Q2 28 2 16V7Z"/><path fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" d="M6 18H12L15 11L19 24L22 18H28"/></svg>Incident Desk</a>
+ <nav aria-label="Main">
+ {% if view is defined and view!='login' %}
+ <a href="/intake">Reporter</a>
+ {% for url, label, key in [('/analyst','Queue','queue'),('/analyst/probabilities','Probability tables','probabilities'),('/analyst/status','Status & workflow','status')] %}
+ <a href="{{url}}" {% if view==key %}aria-current="page"{% endif %}>{{label}}</a>
+ {% endfor %}
+ <form action="/analyst/logout" method="post"><input type="hidden" name="csrf" value="{{csrf}}"><button class="quiet">Sign out</button></form>
+ {% else %}
+ <a href="/#workflow">Workflow</a><a href="/intake">Report an incident</a><a class="entry" href="/analyst/login">Analyst sign in</a>
+ {% endif %}
+ </nav>
+</header>

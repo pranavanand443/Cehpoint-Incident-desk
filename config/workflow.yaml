@@ -1,0 +1,12 @@
+version: workflow-v2
+start: DRAFT
+terminal: [CLOSED]
+states: [DRAFT, REQUIRED_CHECKS, ADAPTIVE_QUESTIONS, CONFIRMATION, SUBMITTED, IN_REVIEW, CLOSED]
+transitions:
+  - {source: DRAFT, event: start, target: REQUIRED_CHECKS, guard: report_present}
+  - {source: REQUIRED_CHECKS, event: checks_complete, target: ADAPTIVE_QUESTIONS, guard: mandatory_answered}
+  - {source: ADAPTIVE_QUESTIONS, event: finish_questions, target: CONFIRMATION, guard: questioning_complete}
+  - {source: CONFIRMATION, event: submit, target: SUBMITTED, guard: reporter_confirmed}
+  - {source: SUBMITTED, event: review, target: IN_REVIEW, guard: analyst_authenticated}
+  - {source: IN_REVIEW, event: close, target: CLOSED, guard: analyst_authenticated}
+  - {source: CONFIRMATION, event: revise, target: ADAPTIVE_QUESTIONS, guard: mandatory_answered}

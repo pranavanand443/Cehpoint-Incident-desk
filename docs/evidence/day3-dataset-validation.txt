@@ -1,0 +1,65 @@
+{
+  "records": 300,
+  "scenario_families": 60,
+  "leakage_groups": 40,
+  "candidate_reviewed": 0,
+  "splits": {
+    "train": {
+      "records": 180,
+      "families": 36,
+      "groups": 20,
+      "categories": {
+        "account_compromise": 30,
+        "availability": 30,
+        "data_exposure": 30,
+        "malware": 35,
+        "other": 25,
+        "phishing": 30
+      },
+      "severities": {
+        "1": 20,
+        "2": 60,
+        "3": 40,
+        "4": 60
+      }
+    },
+    "calibration": {
+      "records": 60,
+      "families": 12,
+      "groups": 8,
+      "categories": {
+        "account_compromise": 10,
+        "availability": 10,
+        "data_exposure": 10,
+        "malware": 5,
+        "other": 15,
+        "phishing": 10
+      },
+      "severities": {
+        "1": 25,
+        "2": 15,
+        "3": 15,
+        "4": 5
+      }
+    },
+    "test": {
+      "records": 60,
+      "families": 12,
+      "groups": 12,
+      "categories": {
+        "account_compromise": 10,
+        "availability": 10,
+        "data_exposure": 10,
+        "malware": 10,
+        "other": 10,
+        "phishing": 10
+      },
+      "severities": {
+        "1": 5,
+        "2": 20,
+        "3": 25,
+        "4": 10
+      }
+    }
+  }
+}

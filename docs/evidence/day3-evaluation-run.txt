@@ -1,0 +1,251 @@
+{
+  "provisional": true,
+  "metrics": {
+    "classifier": {
+      "count": 60,
+      "category_accuracy": 0.7166666666666667,
+      "severity_mae": 0.5833333333333334,
+      "severity_underestimates": 20,
+      "per_category": {
+        "account_compromise": {
+          "count": 10,
+          "correct": 5
+        },
+        "availability": {
+          "count": 10,
+          "correct": 4
+        },
+        "data_exposure": {
+          "count": 10,
+          "correct": 10
+        },
+        "malware": {
+          "count": 10,
+          "correct": 9
+        },
+        "other": {
+          "count": 10,
+          "correct": 10
+        },
+        "phishing": {
+          "count": 10,
+          "correct": 5
+        }
+      },
+      "confusion": {
+        "account_compromise": {
+          "account_compromise": 5,
+          "availability": 0,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 5,
+          "phishing": 0
+        },
+        "availability": {
+          "account_compromise": 0,
+          "availability": 4,
+          "data_exposure": 0,
+          "malware": 2,
+          "other": 4,
+          "phishing": 0
+        },
+        "data_exposure": {
+          "account_compromise": 0,
+          "availability": 0,
+          "data_exposure": 10,
+          "malware": 0,
+          "other": 0,
+          "phishing": 0
+        },
+        "malware": {
+          "account_compromise": 0,
+          "availability": 1,
+          "data_exposure": 0,
+          "malware": 9,
+          "other": 0,
+          "phishing": 0
+        },
+        "other": {
+          "account_compromise": 0,
+          "availability": 0,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 10,
+          "phishing": 0
+        },
+        "phishing": {
+          "account_compromise": 1,
+          "availability": 4,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 0,
+          "phishing": 5
+        }
+      }
+    },
+    "network": {
+      "count": 60,
+      "category_accuracy": 0.75,
+      "severity_mae": 0.5,
+      "severity_underestimates": 0,
+      "per_category": {
+        "account_compromise": {
+          "count": 10,
+          "correct": 10
+        },
+        "availability": {
+          "count": 10,
+          "correct": 5
+        },
+        "data_exposure": {
+          "count": 10,
+          "correct": 10
+        },
+        "malware": {
+          "count": 10,
+          "correct": 10
+        },
+        "other": {
+          "count": 10,
+          "correct": 10
+        },
+        "phishing": {
+          "count": 10,
+          "correct": 0
+        }
+      },
+      "confusion": {
+        "account_compromise": {
+          "account_compromise": 10,
+          "availability": 0,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 0,
+          "phishing": 0
+        },
+        "availability": {
+          "account_compromise": 0,
+          "availability": 5,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 5,
+          "phishing": 0
+        },
+        "data_exposure": {
+          "account_compromise": 0,
+          "availability": 0,
+          "data_exposure": 10,
+          "malware": 0,
+          "other": 0,
+          "phishing": 0
+        },
+        "malware": {
+          "account_compromise": 0,
+          "availability": 0,
+          "data_exposure": 0,
+          "malware": 10,
+          "other": 0,
+          "phishing": 0
+        },
+        "other": {
+          "account_compromise": 0,
+          "availability": 0,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 10,
+          "phishing": 0
+        },
+        "phishing": {
+          "account_compromise": 0,
+          "availability": 10,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 0,
+          "phishing": 0
+        }
+      }
+    },
+    "hybrid": {
+      "count": 60,
+      "category_accuracy": 0.7666666666666667,
+      "severity_mae": 0.5,
+      "severity_underestimates": 5,
+      "per_category": {
+        "account_compromise": {
+          "count": 10,
+          "correct": 10
+        },
+        "availability": {
+          "count": 10,
+          "correct": 5
+        },
+        "data_exposure": {
+          "count": 10,
+          "correct": 10
+        },
+        "malware": {
+          "count": 10,
+          "correct": 10
+        },
+        "other": {
+          "count": 10,
+          "correct": 10
+        },
+        "phishing": {
+          "count": 10,
+          "correct": 1
+        }
+      },
+      "confusion": {
+        "account_compromise": {
+          "account_compromise": 10,
+          "availability": 0,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 0,
+          "phishing": 0
+        },
+        "availability": {
+          "account_compromise": 0,
+          "availability": 5,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 5,
+          "phishing": 0
+        },
+        "data_exposure": {
+          "account_compromise": 0,
+          "availability": 0,
+          "data_exposure": 10,
+          "malware": 0,
+          "other": 0,
+          "phishing": 0
+        },
+        "malware": {
+          "account_compromise": 0,
+          "availability": 0,
+          "data_exposure": 0,
+          "malware": 10,
+          "other": 0,
+          "phishing": 0
+        },
+        "other": {
+          "account_compromise": 0,
+          "availability": 0,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 10,
+          "phishing": 0
+        },
+        "phishing": {
+          "account_compromise": 0,
+          "availability": 9,
+          "data_exposure": 0,
+          "malware": 0,
+          "other": 0,
+          "phishing": 1
+        }
+      }
+    }
+  }
+}

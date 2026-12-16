@@ -1,0 +1,12 @@
+.......................................................................  [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/pgmpy/estimators/__init__.py:4
+  ./.venv/lib/python3.13/site-packages/pgmpy/estimators/__init__.py:4: FutureWarning: `pgmpy.estimators.StructureScore` is deprecated and will be removed in v1.3.0. Use `pgmpy.structure_score` instead.
+    from .StructureScore import (
+
+tests/test_inference.py::test_impossible_evidence_is_reported
+  ./.venv/lib/python3.13/site-packages/pgmpy/factors/discrete/DiscreteFactor.py:516: RuntimeWarning: invalid value encountered in divide
+    phi.values = phi.values / (phi.values.sum())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+71 passed, 2 warnings in 9.47s

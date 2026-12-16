@@ -1,0 +1,9 @@
+{
+  "case_id": "cf35fda272a4444e82749e654cf2c688",
+  "state": "SUBMITTED",
+  "snapshot_sha256": "19ded33561d18332daeafdb41dfb8a2ffedbd2cb686b612ff53a2126cb531792",
+  "events": 19,
+  "questions": 6,
+  "snapshot_unchanged_after_server_restart": true,
+  "chrome_acknowledgment_verified_after_restart": true
+}

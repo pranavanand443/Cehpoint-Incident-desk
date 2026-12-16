@@ -1,0 +1,11 @@
+{
+  "provisional": true,
+  "train": 180,
+  "calibration": 60,
+  "temperatures": {
+    "category": 0.374499255207515,
+    "severity": 20.08541927199889
+  },
+  "test_scored": 0
+}
+{"nodes": 12, "train_records": 180, "effective_families": 36, "provisional": true}

@@ -1,0 +1,77 @@
+{
+  "fresh_report": "Synthetic example: I opened a strange invoice link and entered my work password. New messages are being sent from my account without my permission.",
+  "provisional": true,
+  "text_prediction": {
+    "category": {
+      "account_compromise": 0.5273007618091546,
+      "availability": 0.000852234528607097,
+      "data_exposure": 0.031956272343841984,
+      "malware": 0.027597842352220025,
+      "other": 0.00409623328334462,
+      "phishing": 0.40819665568283153
+    },
+    "severity": {
+      "1": 0.23101927318759394,
+      "2": 0.26454757703128945,
+      "3": 0.2547817640981101,
+      "4": 0.24965138568300652
+    }
+  },
+  "posterior_before": {
+    "category": {
+      "phishing": 0.3532028853925631,
+      "account_compromise": 0.40143822252828143,
+      "malware": 0.09717300620493355,
+      "data_exposure": 0.09882517191355317,
+      "availability": 0.0161387199152923,
+      "other": 0.03322199404537645
+    },
+    "severity": {
+      "1": 0.11217361230832615,
+      "2": 0.3262915022028083,
+      "3": 0.2806267799150742,
+      "4": 0.2809081055737914
+    }
+  },
+  "evidence": {
+    "ransom_locked_files": false,
+    "exposed_information": null,
+    "unauthorized_account_activity": true,
+    "important_service_unavailable": false,
+    "issue_ongoing": true,
+    "multiple_people_affected": false
+  },
+  "posterior_after": {
+    "category": {
+      "phishing": 0.15340995785653996,
+      "account_compromise": 0.7795938470821636,
+      "malware": 0.015008957910002873,
+      "data_exposure": 0.03475993907819614,
+      "availability": 0.002825986571404062,
+      "other": 0.014401311501693173
+    },
+    "severity": {
+      "1": 0.061194765769765604,
+      "2": 0.2319091771968561,
+      "3": 0.6174932975221654,
+      "4": 0.08940275951121283
+    }
+  },
+  "ranking": [
+    {
+      "question_id": "unable_to_work",
+      "score": 0.026460752196588166
+    },
+    {
+      "question_id": "clicked_suspicious_link",
+      "score": 0.018283131387375917
+    },
+    {
+      "question_id": "suspicious_download",
+      "score": 0.003667445317932838
+    }
+  ],
+  "invalid_edit_rejected": "category: probabilities must sum to 1",
+  "network_version": "ac4bf75995609adbc96921b652520ce526d20e08077aba8dd6e0f2873215eba0",
+  "test_set_used": false
+}

@@ -1,0 +1,15 @@
+version: network-structure-v1
+# Structure only. Fitted probability tables belong to checkpoint 2B.
+parents:
+  category: []
+  severity: [category]
+  ransom_locked_files: [category]
+  exposed_information: [category]
+  unauthorized_account_activity: [category]
+  clicked_suspicious_link: [category]
+  entered_credentials: [category, clicked_suspicious_link]
+  suspicious_download: [category]
+  issue_ongoing: [severity]
+  multiple_people_affected: [severity]
+  unable_to_work: [severity]
+  important_service_unavailable: [category, severity]

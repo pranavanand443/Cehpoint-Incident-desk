@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Incident Desk · Workflow</title><link rel="stylesheet" href="/static/style.css"></head>
+<body class="home">{% include "header.html" %}
+<main>
+<section class="intro-panel">
+ <div>
+  <p class="kicker">Local assessment build</p>
+  <h1>Report an incident.<br><em>Know what’s next.</em></h1>
+  <p>Describe what happened, answer a few safety questions and get a reference for human review.</p>
+  <div class="actions"><a href="/intake" class="cta">Start or resume a report <span aria-hidden="true">→</span></a><a href="/analyst/login">Analyst sign in</a></div>
+  <small>Fictional reports only. No external alerts are sent.</small>
+ </div>
+ <div class="example">
+  <div class="cap">Safety check <span>Practice example</span></div>
+  <h2>{{bundle.questions.questions[0].text}}</h2>
+  <fieldset><legend>Choose an answer to preview the decision</legend>
+  {% for value,label in [('yes','Yes'),('no','No'),('unknown','Not sure')] %}
+   <label><input type="radio" name="demo" value="{{value}}" {% if loop.first %}checked{% endif %}><span>{{label}}</span></label>
+  {% endfor %}
+  <div class="outcomes">
+   <div class="yes"><strong>Urgent review · HR-01</strong><br>{{bundle.rules.rules[0].reason}}</div>
+   <div class="no"><strong>Continue safety checks</strong><br>This answer does not trigger HR-01. Other safety rules can still raise the priority.</div>
+   <div class="unknown"><strong>Keep this answer open</strong><br>The model skips this answer. The analyst can see that you were unsure.</div>
+  </div></fieldset>
+  <small>Preview only. No case is created.</small>
+ </div>
+</section>
+<nav class="jump" aria-label="Page sections"><a href="#workflow">Workflow</a><a href="#rules">Safety rules</a><a href="#questions">Question bank</a><a href="#trace">Example history</a></nav>
+<section id="workflow"><p class="eyebrow">01 / WORKFLOW</p><h2>How a report moves through review</h2><p>Open a transition to see the event and condition defined in the workflow file.</p><div class="flow" aria-label="Workflow transitions">{% for edge in bundle.workflow.transitions %}<details class="edge"><summary><span>{{ edge.source.replace('_',' ').title() }}</span><span class="arrow" aria-hidden="true">→</span><span>{{ edge.target.replace('_',' ').title() }}</span></summary><small>Event · {{ edge.event }}<br>Condition · {{ edge.guard }}</small></details>{% endfor %}</div></section>
+<section id="rules"><p class="eyebrow">02 / SAFETY RULES</p><h2>Verified danger signs take priority</h2><div class="cards">{% for rule in bundle.rules.rules %}<article><div class="cardtop"><span class="rule-id">{{ rule.id }}</span><span class="severity">{{ bundle.taxonomy.severities[rule.severity_floor] }}</span></div><h3>{{ rule.reason }}</h3><p>Required answers: {% for key, value in rule.when.items() %}{{ key.replace('_',' ') }} = {{ 'Yes' if value else 'No' }}{% if not loop.last %}; {% endif %}{% endfor %}.</p></article>{% endfor %}</div></section>
+<section id="questions"><p class="eyebrow">03 / QUESTION BANK</p><h2>Ask with a purpose</h2><p>All questions support Yes, No and Not sure. An uncertain answer is never recorded as No.</p><ol class="questions">{% for q in bundle.questions.questions %}<li><details><summary>{{ q.text }}</summary><p>{{ q.reason }}</p></details><span class="badge">{{ 'Required' if q.required else 'Adaptive pool' }}</span></li>{% endfor %}</ol></section>
+<section id="trace"><p class="eyebrow">04 / EXECUTED EXAMPLE</p><h2>A safety decision you can follow</h2><p>This synthetic trace runs the real domain engine when the page loads. It stops before model inference.</p><div class="result">HR-01 matched · Critical severity floor · {{ trace.history | length }} recorded events</div><details><summary>Inspect the event history</summary><pre>{{ trace | tojson(indent=2) }}</pre></details></section>
+<footer>Configuration {{ bundle.fingerprint[:12] }} · Workflow reference</footer></main></body></html>

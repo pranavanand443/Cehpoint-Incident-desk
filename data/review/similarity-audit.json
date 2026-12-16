@@ -1,0 +1,5 @@
+{
+  "method": "family plain-text word-bigram Jaccard >= 0.38, excluding same group",
+  "limitations": "Lexical audit cannot rule out semantic leakage; candidate review required.",
+  "flags": []
+}
